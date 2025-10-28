@@ -1,0 +1,63 @@
+.hiking-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hiking-svg {
+  transition: transform 0.3s ease;
+}
+
+.hiking-path {
+  stroke: var(--color-primary);
+  stroke-width: 0;
+  fill: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+/* Animation when parent value-card is active */
+.value-card:hover .hiking-icon .hiking-svg,
+.value-card.active .hiking-icon .hiking-svg {
+  transform: scale(1.1);
+  animation: hikingWalk 2s ease-in-out infinite;
+}
+
+.value-card:hover .hiking-icon .hiking-path,
+.value-card.active .hiking-icon .hiking-path {
+  animation: hikingDraw 1.5s ease-in-out;
+}
+
+/* Walking animation */
+@keyframes hikingWalk {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1.1);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.1);
+  }
+  50% {
+    transform: translateY(0px) scale(1.1);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+/* Drawing animation */
+@keyframes hikingDraw {
+  0% {
+    stroke-dasharray: 0 1000;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 1000 0;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

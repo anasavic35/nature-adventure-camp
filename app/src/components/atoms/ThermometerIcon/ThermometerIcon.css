@@ -1,0 +1,53 @@
+.thermometer-icon {
+  display: inline-block;
+}
+
+.thermometer-path {
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+/* Default colors - dark */
+.adventure-card:not(.active) .thermometer-icon .thermometer-path {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+}
+
+/* Active colors - light */
+.adventure-card.active .thermometer-icon .thermometer-path {
+  fill: #E0DBCE;
+}
+
+/* Termometar se iscrtava */
+@keyframes drawThermometer {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+  }
+}
+
+/* Active state animations */
+.adventure-card.active .thermometer-icon .thermometer-path {
+  animation: drawThermometer 1.5s ease-out forwards;
+}
+
+/* Default state - no animation */
+.adventure-card:not(.active) .thermometer-icon .thermometer-path {
+  animation: none;
+}

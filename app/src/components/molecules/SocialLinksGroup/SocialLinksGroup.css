@@ -1,0 +1,47 @@
+/* Social Links Group */
+.social-links-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:8px;
+}
+
+.social-links-group--horizontal {
+  flex-direction: row;
+}
+
+.social-links-group--vertical {
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .social-links-group {
+    gap: 20px;
+  }
+  
+  .social-links-group--vertical {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .social-links-group {
+    gap: 24px;
+  }
+  
+  .social-links-group--vertical {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .social-links-group {
+    gap: 28px;
+  }
+  
+  .social-links-group--vertical {
+    gap: 24px;
+  }
+}

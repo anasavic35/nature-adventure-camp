@@ -1,0 +1,13 @@
+/* PublicAbout page styles */
+
+/* Team Section Wrapper */
+.team-section-wrapper {
+  padding: 0 16px;
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) {
+  .team-section-wrapper {
+    padding: 0 var(--padding-tablet);
+  }
+}

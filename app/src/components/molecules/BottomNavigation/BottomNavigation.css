@@ -1,0 +1,59 @@
+.bottom-nav-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 10px;
+  height: var(--bottom-nav-height);
+  gap: var(--bottom-nav-gap);
+  background: var(--color-background);
+  border-top: 1px solid var(--bottom-nav-border-color);
+  z-index: var(--bottom-nav-z-index);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.bottom-nav-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  transition: all var(--transition-normal);
+}
+
+/* Hover effects for desktop */
+@media (hover: hover) {
+  .bottom-nav-container:hover {
+    background: var(--color-background);
+  }
+}
+
+/* Focus styles for accessibility - AAA compliance */
+.bottom-nav-container a:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.bottom-nav-container a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.bottom-nav-container a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hide bottom navigation on tablet and desktop */
+@media (min-width: 768px) {
+  .bottom-nav-container {
+    display: none !important;
+  }
+}

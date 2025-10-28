@@ -1,0 +1,116 @@
+.intro-section {
+  padding: 24px 16px 8px 16px;
+  background: var(--color-background);
+}
+
+.intro-text {
+  max-width: 80ch;
+  margin: 0 auto;
+}
+
+.intro-line {
+  font-family: var(--font-family-primary);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-text-dark);
+  margin: 0 0 8px 0;
+}
+
+/* Each word reveals with a high-contrast sweep so base text stays visible */
+.intro-word {
+  position: relative;
+  display: inline-block;
+  --delay: calc(var(--i) * 120ms);
+}
+
+/* Base text always visible */
+.intro-word::before {
+  content: attr(data-text);
+  color: var(--color-text-dark);
+}
+
+/* Sweep overlay using primary color for brand feel */
+.intro-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--color-text-light);
+  clip-path: inset(0 100% 0 0);
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep 600ms ease forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes sweep {
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* Images layout - appear after text animation */
+.intro-images {
+  position: relative;
+  height: 360px;
+  margin-top: 24px;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.intro-images.is-visible {
+  opacity: 1;
+}
+
+.intro-image {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 700ms ease forwards;
+}
+
+.intro-images.is-visible .img-a {
+  animation-delay: 100ms;
+  left: 0;
+  top: 16px;
+  width: 55%;
+}
+.intro-images.is-visible .img-b {
+  animation-delay: 350ms;
+  right: 0;
+  top: 36px;
+  width: 55%;
+}
+.intro-images.is-visible .img-c {
+  animation-delay: 600ms;
+  left: 28%;
+  bottom: 8px;
+  width: 40%;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet/Desktop can increase type and spacing */
+@media (min-width: 768px) {
+  .intro-section {
+    padding: 32px 20px;
+  }
+  .intro-line {
+    font-size: 24px;
+  }
+  .intro-images {
+    height: 420px;
+  }
+}

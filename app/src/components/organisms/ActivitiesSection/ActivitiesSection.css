@@ -1,0 +1,205 @@
+.activities-section {
+  margin-bottom: var(--activities-section-margin-bottom);
+  background-color: var(--color-background);
+  opacity: 0;
+  transform: var(--activities-fade-transform);
+  transition: opacity var(--activities-fade-duration) ease,
+    transform var(--activities-fade-duration) ease;
+}
+
+.activities-section.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.activities-section *,
+.activities-section *::before,
+.activities-section *::after {
+  box-sizing: border-box;
+}
+
+.activities-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.activities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: var(--activities-header-margin-bottom);
+}
+
+.activities-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--activities-title-font-size);
+  font-weight: var(--activities-title-font-weight);
+  color: var(--color-text-dark);
+  margin: 0;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.activities-view-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-primary);
+  font-size: var(--activities-view-all-font-size);
+  font-weight: var(--activities-view-all-font-weight);
+  color: var(--color-text-dark);
+  text-decoration: none;
+  transition: color var(--transition-slow);
+}
+
+.activities-view-all:hover {
+  color: var(--color-text-dark);
+}
+
+.activities-view-all svg {
+  transition: transform var(--transition-slow);
+}
+
+.activities-view-all:hover svg {
+  transform: translateX(4px);
+}
+
+/* Split text effect */
+.activities-view-all-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.activities-view-all-text-front,
+.activities-view-all-text-back {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.activities-view-all-text-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.activities-view-all:hover .activities-view-all-text-front {
+  transform: translateX(100%);
+}
+
+.activities-view-all:hover .activities-view-all-text-back {
+  transform: translateX(0);
+}
+
+.activities-grid {
+  display: flex;
+  gap: var(--activities-grid-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: var(--activities-grid-padding);
+}
+
+.activities-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.activities-loading,
+.activities-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--color-text-dark);
+  font-family: var(--font-family-primary);
+  font-size: 18px;
+}
+
+.activities-error {
+  color: #d32f2f;
+}
+
+/* Mobile First - Responsive adjustments */
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .activities-section {
+    margin-bottom: 60px;
+  }
+
+  .activities-header {
+    margin-bottom: 40px;
+  }
+
+  .activities-title {
+    font-size: 36px;
+  }
+
+  .activities-grid {
+    gap: 20px;
+  }
+}
+
+/* Small tablets (600px - 899px) - iPad Mini, manji tableti */
+@media (min-width: 600px) and (max-width: 899px) {
+  .activities-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .activities-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: var(--activities-grid-padding-tablet);
+    gap: 20px;
+  }
+}
+
+/* Large tablets (900px - 1199px) - veći tableti i mali laptopi */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .activities-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: var(--activities-grid-padding-tablet);
+    overflow-x: visible;
+  }
+
+  .activities-title {
+    font-size: 36px;
+  }
+}
+
+/* Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .activities-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .activities-title {
+    font-size: 48px;
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: var(--activities-grid-padding-tablet);
+    overflow-x: visible;
+  }
+
+  .activities-view-all svg {
+    width: 20px;
+    height: 20px;
+  }
+}

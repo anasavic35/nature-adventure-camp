@@ -1,0 +1,163 @@
+/* 
+ * Grid System - Responsive Grid
+ * Mobile: 4 columns, 16px margin, 16px gutter
+ * Tablet: 8 columns, 24px margin, 20px gutter
+ * Laptop: 8 columns, 80px margin, 20px gutter
+ * Desktop: 12 columns, 110px margin, 20px gutter
+ * 
+ * NOTE: This file is NOT automatically imported.
+ * Import it only in components where you want to use the grid:
+ * import '../styles/grid.css';
+ */
+
+/* Grid Container - adds side margins */
+.grid-container {
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Grid Row - defines grid with columns */
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+/* Columns - mobile version (4 columns) */
+.col-1 {
+  grid-column: span 1;
+}
+
+.col-2 {
+  grid-column: span 2;
+}
+
+.col-3 {
+  grid-column: span 3;
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+/* Tablet version (768px+) - 8 columns, margin 24px, gutter 20px */
+@media (min-width: 768px) {
+  .grid-container {
+    padding-left: var(--padding-tablet);
+    padding-right: var(--padding-tablet);
+  }
+
+  .grid-row {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 20px;
+  }
+
+  .col-md-1 {
+    grid-column: span 1;
+  }
+  .col-md-2 {
+    grid-column: span 2;
+  }
+  .col-md-3 {
+    grid-column: span 3;
+  }
+  .col-md-4 {
+    grid-column: span 4;
+  }
+  .col-md-5 {
+    grid-column: span 5;
+  }
+  .col-md-6 {
+    grid-column: span 6;
+  }
+  .col-md-7 {
+    grid-column: span 7;
+  }
+  .col-md-8 {
+    grid-column: span 8;
+  }
+}
+
+/* Laptop version (1024px+) - 8 columns, margin 80px, gutter 20px */
+@media (min-width: 1024px) {
+  .grid-container {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  .col-lg-1 {
+    grid-column: span 1;
+  }
+  .col-lg-2 {
+    grid-column: span 2;
+  }
+  .col-lg-3 {
+    grid-column: span 3;
+  }
+  .col-lg-4 {
+    grid-column: span 4;
+  }
+  .col-lg-5 {
+    grid-column: span 5;
+  }
+  .col-lg-6 {
+    grid-column: span 6;
+  }
+  .col-lg-7 {
+    grid-column: span 7;
+  }
+  .col-lg-8 {
+    grid-column: span 8;
+  }
+}
+
+/* Desktop version (1440px+) - 12 columns, margin 110px, gutter 20px */
+@media (min-width: 1440px) {
+  .grid-container {
+    padding-left: 110px;
+    padding-right: 110px;
+  }
+
+  .grid-row {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .col-xl-1 {
+    grid-column: span 1;
+  }
+  .col-xl-2 {
+    grid-column: span 2;
+  }
+  .col-xl-3 {
+    grid-column: span 3;
+  }
+  .col-xl-4 {
+    grid-column: span 4;
+  }
+  .col-xl-5 {
+    grid-column: span 5;
+  }
+  .col-xl-6 {
+    grid-column: span 6;
+  }
+  .col-xl-7 {
+    grid-column: span 7;
+  }
+  .col-xl-8 {
+    grid-column: span 8;
+  }
+  .col-xl-9 {
+    grid-column: span 9;
+  }
+  .col-xl-10 {
+    grid-column: span 10;
+  }
+  .col-xl-11 {
+    grid-column: span 11;
+  }
+  .col-xl-12 {
+    grid-column: span 12;
+  }
+}

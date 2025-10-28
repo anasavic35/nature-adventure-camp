@@ -1,0 +1,238 @@
+/* Top Navigation - Tablet & Desktop */
+.top-nav-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  height: 60px;
+  background: #e0dbce;
+  border-radius: 30px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(64, 72, 35, 0.2);
+  z-index: 1000;
+  display: none; /* Hidden by default, shown on tablet+ */
+  transition: all var(--transition-normal);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.top-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 24px;
+  gap: 32px;
+  width: 100%;
+}
+
+/* Logo */
+.top-nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.top-nav-logo:hover {
+  transform: scale(1.02);
+  opacity: 0.8;
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-logo:hover {
+    transform: none;
+  }
+}
+
+.top-nav-logo svg {
+  width: auto;
+  height: 32px;
+  fill: #212512 !important;
+}
+
+.top-nav-logo svg path {
+  fill: #212512 !important;
+}
+
+/* Navigation Links */
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.top-nav-link {
+  color: #212512;
+  text-decoration: none;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all var(--transition-normal);
+  position: relative;
+  white-space: nowrap;
+}
+
+.top-nav-link:hover {
+  color: var(--color-accent);
+  background: rgba(238, 107, 23, 0.1);
+  transform: translateY(-1px);
+}
+
+.top-nav-link.active {
+  color: #212512;
+  background: rgba(64, 72, 35, 0.2);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Language Toggle */
+.top-nav-language-toggle {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.top-nav-language-toggle .language-toggle-button__icon {
+  color: #212512;
+}
+
+.top-nav-language-toggle .language-toggle-button__text {
+  color: #212512;
+}
+
+/* Focus styles for accessibility - AAA compliance */
+.top-nav-container a:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.top-nav-container a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.top-nav-container a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .top-nav-container {
+    display: flex;
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+    transition: all 0.8s ease-out;
+  }
+
+  .top-nav-container.animate-in {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .top-nav-inner {
+    padding: 0 20px;
+    gap: 24px;
+  }
+
+  .top-nav-links {
+    gap: 24px;
+  }
+
+  .top-nav-link {
+    font-size: var(--font-size-sm);
+    padding: 6px 12px;
+  }
+
+  .top-nav-logo svg {
+    height: 28px;
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .top-nav-container {
+    top: 24px;
+    width: calc(100% - 48px);
+    height: 64px;
+  }
+
+  .top-nav-inner {
+    padding: 0 32px;
+    gap: 40px;
+  }
+
+  .top-nav-links {
+    gap: 40px;
+  }
+
+  .top-nav-link {
+    font-size: var(--font-size-md);
+    padding: 8px 16px;
+  }
+
+  .top-nav-logo svg {
+    height: 36px;
+  }
+}
+
+/* Large Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .top-nav-container {
+    max-width: 1400px;
+  }
+
+  .top-nav-inner {
+    padding: 0 40px;
+  }
+}
+
+/* Hover effects for desktop */
+@media (hover: hover) {
+  .top-nav-container:hover {
+    background: #d4cfbf;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Animation for smooth appearance */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes slideDownNav {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.top-nav-container {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Mobile - hide top nav */
+@media (max-width: 767px) {
+  .top-nav-container {
+    display: none !important;
+  }
+}

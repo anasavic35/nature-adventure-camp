@@ -1,0 +1,11 @@
+.users-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #404823;
+}
+
+.users-value-icon svg {
+  color: #404823;
+}
+

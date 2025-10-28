@@ -1,0 +1,35 @@
+.tags {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--tag-padding);
+  gap: var(--tag-gap);
+  margin: 0;
+  width: fit-content;
+  height: var(--tag-height);
+  background: var(--color-card-tag-background);
+  border-radius: var(--tag-border-radius);
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.tags__text {
+  width: fit-content;
+  height: var(--tag-text-height);
+  font-family: var(--font-family-primary);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--tag-font-size);
+  line-height: var(--tag-line-height);
+  color: var(--color-card-tag-text);
+  margin: 0;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.tour-card:hover .tags__text {
+  color: var(--color-text-light);
+}

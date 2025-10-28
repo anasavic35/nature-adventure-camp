@@ -1,0 +1,79 @@
+.footprints-icon {
+  display: inline-block;
+}
+
+.footprint-left,
+.footprint-right {
+  transform-origin: center;
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+/* Default color - dark */
+.adventure-card:not(.active) .footprints-icon .footprint-left,
+.adventure-card:not(.active) .footprints-icon .footprint-right {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+  opacity: 1;
+}
+
+/* Active color - light */
+.adventure-card.active .footprints-icon .footprint-left,
+.adventure-card.active .footprints-icon .footprint-right {
+  fill: #E0DBCE;
+}
+
+/* Patike se iscrtavaju */
+@keyframes drawFootprint {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+  }
+}
+
+/* Walking animation - alternating footprints */
+@keyframes walking {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Active state animations - prvo iscrtavanje, pa hodanje */
+.adventure-card.active .footprints-icon .footprint-left {
+  animation: 
+    drawFootprint 1.5s ease-out forwards,
+    walking 1.2s ease-in-out infinite 1.5s;
+}
+
+.adventure-card.active .footprints-icon .footprint-right {
+  animation: 
+    drawFootprint 1.5s ease-out 0.3s forwards,
+    walking 1.2s ease-in-out infinite 1.8s;
+}
+
+/* Default state - no animation */
+.adventure-card:not(.active) .footprints-icon .footprint-left,
+.adventure-card:not(.active) .footprints-icon .footprint-right {
+  animation: none;
+  opacity: 1;
+}
+

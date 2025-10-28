@@ -1,0 +1,11 @@
+.target-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #404823;
+}
+
+.target-value-icon svg {
+  color: #404823;
+}
+

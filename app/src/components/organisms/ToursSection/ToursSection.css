@@ -1,0 +1,196 @@
+.tours-section {
+  margin-bottom: var(--tours-section-margin-bottom);
+  background-color: var(--color-background);
+}
+
+.tours-section *,
+.tours-section *::before,
+.tours-section *::after {
+  box-sizing: border-box;
+}
+
+.tours-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.tours-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: var(--tours-header-margin-bottom);
+}
+
+.tours-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--tours-title-font-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-dark);
+  margin: 0;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.tours-view-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-primary);
+  font-size: var(--tours-view-all-font-size);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-dark);
+  text-decoration: none;
+  transition: color var(--transition-slow);
+}
+
+.tours-view-all:hover {
+  color: var(--color-text-dark);
+}
+
+.tours-view-all svg {
+  transition: transform var(--transition-slow);
+}
+
+.tours-view-all:hover svg {
+  transform: translateX(4px);
+}
+
+/* Split text effect */
+.tours-view-all-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.tours-view-all-text-front,
+.tours-view-all-text-back {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.tours-view-all-text-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.tours-view-all:hover .tours-view-all-text-front {
+  transform: translateX(100%);
+}
+
+.tours-view-all:hover .tours-view-all-text-back {
+  transform: translateX(0);
+}
+
+.tours-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: var(--tours-grid-padding);
+}
+
+.tours-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.tours-loading,
+.tours-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--color-text-dark);
+  font-family: var(--font-family-primary);
+  font-size: 18px;
+}
+
+.tours-error {
+  color: #d32f2f;
+}
+
+/* Mobile First - Responsive adjustments */
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .tours-section {
+    padding: 60px 0;
+  }
+
+  .tours-header {
+    margin-bottom: 40px;
+  }
+
+  .tours-title {
+    font-size: 36px;
+  }
+
+  .tours-grid {
+    gap: 20px;
+  }
+}
+
+/* Small tablets (600px - 899px) - iPad Mini, manji tableti */
+@media (min-width: 600px) and (max-width: 899px) {
+  .tours-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .tours-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: var(--tours-grid-padding-tablet);
+    gap: 20px;
+  }
+}
+
+/* Large tablets (900px - 1199px) - veći tableti i mali laptopi */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .tours-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .tours-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: var(--tours-grid-padding-tablet);
+    overflow-x: visible;
+  }
+
+  .tours-title {
+    font-size: 36px;
+  }
+}
+
+/* Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .tours-header {
+    padding: 0 var(--padding-tablet);
+  }
+
+  .tours-title {
+    font-size: 48px;
+  }
+
+  .tours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 0;
+    overflow-x: visible;
+  }
+
+  .tours-view-all svg {
+    width: 20px;
+    height: 20px;
+  }
+}

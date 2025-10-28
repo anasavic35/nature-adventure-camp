@@ -1,0 +1,244 @@
+:root {
+  /* Colors */
+  --color-primary: #404823;
+  --color-primary-inactive: #6a6a6a;
+  --color-background: #f5f3ec;
+  --color-border: #ebebeb;
+  --color-text-dark: #1c1a18;
+  --color-text-light: #faf9f4;
+  --color-accent: #ee6b17;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Card Colors */
+  --color-card-background: #e0dbce;
+  --color-card-background-hover: #e0dbce;
+  --color-card-text: #1c1a18;
+  --color-card-tag-background: #404823;
+  --color-card-tag-text: #faf9f4;
+  --color-card-detail-text: #5a4d3f; /* Potamnjena za AAA contrast (4.5:1) */
+
+  /* Bottom Navigation */
+  --bottom-nav-height: auto;
+  --bottom-nav-padding: 16px 10px;
+  --bottom-nav-gap: 10px;
+  --bottom-nav-z-index: 1000;
+  --bottom-nav-border-color: rgba(64, 72, 35, 0.3);
+
+  /* Bottom Navigation Inner */
+  --bottom-nav-inner-padding: 0px 16px;
+  --bottom-nav-inner-gap: 32px;
+  --bottom-nav-inner-padding-bottom: calc(
+    12px + env(safe-area-inset-bottom, 0px)
+  );
+
+  /* Responsive Padding */
+  --padding-small: 12px;
+  --padding-medium: 16px;
+  --padding-large: 20px;
+  --padding-xl: 16px;
+
+  /* Tablet Padding */
+  --padding-tablet: 24px;
+
+  /* Typography */
+  --font-family-primary: "Satoshi", sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 140%;
+  --line-height-normal: 160%;
+  --line-height-xs: 16px;
+
+  /* Hero Section */
+  --hero-height-desktop: 375px;
+  --hero-height-tablet: 300px;
+  --hero-height-mobile: 280px;
+  --hero-border-radius: 0px 0px 20px 20px;
+  --hero-text-max-width: 600px;
+  --hero-text-gap: 12px;
+  --hero-fade-duration: 1s;
+
+  /* Hero Section - New Values */
+  --hero-overlay-background: rgba(0, 0, 0, 0.4);
+  --hero-title-font-size: 32px;
+  --hero-title-font-weight: 700;
+  --hero-description-font-size: 16px;
+  --hero-description-line-height: 140%;
+  --hero-translate-distance: 30px;
+  --hero-section-margin-bottom: 48px;
+
+  /* Tags */
+  --tag-padding: 2px 8px;
+  --tag-gap: 10px;
+  --tag-height: 26px;
+  --tag-border-radius: 8px;
+  --tag-font-size: 14px;
+  --tag-line-height: 160%;
+  --tag-text-height: 22px;
+
+  /* Navigation */
+  --nav-item-gap: 2px;
+  --nav-item-icon-size: 24px;
+  --nav-item-label-font-size: 12px;
+  --nav-item-label-line-height: 16px;
+  --nav-item-active-scale: 1.05;
+  --nav-item-icon-active-scale: 1.1;
+  --nav-item-active-color: #404823;
+
+  /* Tours Section */
+  --tours-section-padding-top: 40px;
+  --tours-section-padding-bottom: 32px;
+  --tours-section-margin-bottom: 40px;
+  --tours-header-margin-bottom: 20px;
+  --tours-title-font-size: 28px;
+  --tours-view-all-font-size: 14px;
+  --tours-grid-padding: 0px 16px;
+  --tours-grid-padding-tablet: 0px 24px;
+
+  /* Activities Section */
+  --activities-section-margin-bottom: 40px;
+  --activities-header-margin-bottom: 20px;
+  --activities-title-font-size: 28px;
+  --activities-title-font-weight: 500;
+  --activities-view-all-font-size: 14px;
+  --activities-view-all-font-weight: 300;
+  --activities-grid-gap: 16px;
+  --activities-grid-padding: 0 16px;
+  --activities-grid-padding-tablet: 0 24px;
+  --activities-fade-transform: translateY(30px);
+  --activities-fade-duration: 0.6s;
+
+  /* Adventures Section */
+  --adventures-section-margin-bottom: 40px;
+  --adventures-title-font-size: 28px;
+  --adventures-title-margin: 0 16px;
+  --adventures-cards-gap: 16px;
+  --adventures-cards-padding: 32px;
+  --adventures-card-width: 256px;
+  --adventures-card-height: 160px;
+  --adventures-card-padding: 20px;
+  --adventures-card-border-radius: 20px;
+  --adventures-icon-container-height: 120px;
+  --adventures-icon-container-margin-bottom: 16px;
+  --adventures-fade-transform: translateY(30px);
+  --adventures-fade-duration: 0.6s;
+
+  /* Instagram Gallery */
+  --instagram-header-padding: 0 16px;
+  --instagram-header-gap: 10px;
+  --instagram-header-margin-bottom: 20px;
+  --instagram-title-font-size: 28px;
+  --instagram-handle-font-size: 14px;
+  --instagram-handle-font-weight: 400;
+  --instagram-slider-height: 300px;
+  --instagram-slider-bg-color: #8a8a8a;
+  --instagram-slide-width: 250px;
+  --instagram-animation-duration: 300s;
+  --instagram-overlay-color: rgba(0, 0, 0, 0.3);
+  --instagram-fade-transform: translateY(30px);
+  --instagram-fade-duration: 0.6s;
+
+  /* Instagram Gallery - Tablet (768px+) */
+  --instagram-slider-height-tablet: 350px;
+  --instagram-slide-width-tablet: 300px;
+  --instagram-animation-duration-tablet: 140s;
+
+  /* Instagram Gallery - Desktop (1024px+) */
+  --instagram-header-padding-desktop: 16px 20px;
+  --instagram-title-font-size-desktop: 24px;
+  --instagram-handle-font-size-desktop: 16px;
+  --instagram-slider-height-desktop: 500px;
+  --instagram-slide-width-desktop: 400px;
+  --instagram-animation-duration-desktop: 160s;
+
+  /* Icon Sizes */
+  --icon-size-nav: 24px;
+
+  /* Animations */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.2s ease-in-out;
+  --transition-slow: 0.3s ease-in-out;
+
+  /* Breakpoints (for reference) */
+  --breakpoint-small: 375px;
+  --breakpoint-medium: 414px;
+  --breakpoint-large: 768px;
+
+  /* Tour Detail Colors */
+  --tour-detail-bg: #f5f3ec;
+  --tour-detail-text: #1c1a18;
+  --tour-detail-text-secondary: #736554;
+  --tour-detail-border: rgba(28, 26, 24, 0.1);
+  --tour-detail-divider: #d1cdc4;
+  --tour-detail-nav-active-bg: #e0dbce;
+  --tour-detail-nav-hover-bg: rgba(224, 219, 206, 0.5);
+  --tour-detail-icon-included: #404823;
+  --tour-detail-icon-excluded: #a64a3d;
+  --tour-detail-button-bg: #4f6814;
+  --tour-detail-button-hover: #3d4f0f;
+  --tour-detail-button-text: #f5f3ec;
+  --tour-detail-image-placeholder: #4a4a4a;
+  --tour-detail-focus-outline: #4f6814;
+
+  /* Tour Detail Spacing */
+  --tour-detail-padding: 16px;
+  --tour-detail-padding-tablet: 24px;
+  --tour-detail-gap-xs: 5px;
+  --tour-detail-gap-sm: 6px;
+  --tour-detail-gap-md: 10px;
+  --tour-detail-gap-lg: 16px;
+  --tour-detail-gap-xl: 24px;
+  --tour-detail-margin-sm: 16px;
+  --tour-detail-margin-md: 24px;
+  --tour-detail-margin-lg: 40px;
+  --tour-detail-bottom-padding: 120px;
+
+  /* Tour Detail Typography */
+  --tour-detail-title-size: 28px;
+  --tour-detail-subtitle-size: 24px;
+  --tour-detail-text-size: 16px;
+  --tour-detail-small-text-size: 14px;
+  --tour-detail-tiny-text-size: 12px;
+  --tour-detail-button-text-size: 18px;
+  --tour-detail-title-line-height: 140%;
+  --tour-detail-subtitle-line-height: 140%;
+  --tour-detail-text-line-height: 1.6;
+  --tour-detail-small-line-height: 140%;
+  --tour-detail-tiny-line-height: 16px;
+  --tour-detail-letter-spacing: 0.3px;
+  --tour-detail-letter-spacing-sm: 0.2px;
+
+  /* Tour Detail Sizes */
+  --tour-detail-image-height: 233px;
+  --tour-detail-image-radius: 16px;
+  --tour-detail-button-height: 53px;
+  --tour-detail-button-radius: 16px;
+  --tour-detail-nav-radius: 8px;
+  --tour-detail-icon-size: 20px;
+  --tour-detail-list-icon-size: 24px;
+  --tour-detail-back-icon-size: 24px;
+  --tour-detail-sticky-top: 64px;
+  --tour-detail-scroll-offset: 112px;
+  --tour-detail-nav-padding: 16px 0;
+  --tour-detail-nav-item-padding: 6px 12px;
+  --tour-detail-list-item-height: 38px;
+  --tour-detail-max-text-width: 90ch;
+}
+
+/* AAA: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

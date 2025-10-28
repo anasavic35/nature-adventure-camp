@@ -1,0 +1,35 @@
+.leaf-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #404823;
+}
+
+.leaf-value-icon svg {
+  fill: #404823;
+  animation: leafFall 4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translateY(-10px) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(5px) translateX(8px) rotate(15deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(10px) translateX(-5px) rotate(-10deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translateY(5px) translateX(6px) rotate(12deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-10px) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,610 @@
+/* Page Wrapper - Mobile First */
+.adventures-page {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  animation: fadeInPage 0.6s ease-out;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sticky Top Bar - Mobile First */
+.adventures-top-bar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 12px 0; /* Mobile first - smaller padding */
+  background-color: var(--color-background);
+}
+
+.adventures-top-bar-container {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px; /* Mobile first - 16px padding */
+}
+
+.adventures-logo {
+  display: flex;
+  align-items: center;
+  width: 40px; /* Mobile first - smaller logo */
+  height: 40px;
+  transition: transform 0.2s ease;
+}
+
+.adventures-logo:hover {
+  transform: scale(1.05);
+}
+
+.adventures-logo:focus-visible {
+  outline: 2px solid #404823;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.adventures-language-toggle {
+  display: flex;
+  align-items: center;
+}
+
+/* Override language toggle colors for adventures page */
+.adventures-language-toggle .language-toggle-button {
+  color: var(--color-primary);
+}
+
+.adventures-language-toggle .language-toggle-button__icon,
+.adventures-language-toggle .language-toggle-button__text {
+  color: var(--color-primary);
+}
+
+.adventures-language-toggle .language-toggle-button:hover {
+  background: rgba(64, 72, 35, 0.1);
+  color: var(--color-primary);
+}
+
+.adventures-language-toggle
+  .language-toggle-button:hover
+  .language-toggle-button__icon,
+.adventures-language-toggle
+  .language-toggle-button:hover
+  .language-toggle-button__text {
+  color: var(--color-primary);
+}
+
+/* Main Content - Mobile First */
+.adventures-content {
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* Title and Description */
+.adventures-intro {
+  margin-bottom: 32px;
+}
+
+/* Adventures page specific title */
+.adventures-page-title {
+  font-family: var(--font-family-primary);
+  font-size: 28px; /* Mobile first - smaller title */
+  font-weight: 500;
+  line-height: 32px;
+  color: #1c1a18;
+  margin: 0 0 8px 0;
+}
+
+/* Adventures page specific description */
+.adventures-page-description {
+  font-family: var(--font-family-primary);
+  font-size: 16px; /* Mobile first - smaller description */
+  font-weight: 400;
+  line-height: 20px;
+  color: #736554;
+  margin: 0;
+}
+
+/* Tabs */
+.adventures-tabs {
+  margin-bottom: 32px;
+}
+
+/* Page-specific tabs for Adventures page */
+.adventures-page .adventures-tab-list {
+  display: flex;
+  gap: 12px;
+}
+
+.adventures-tab {
+  position: relative;
+  padding: 0 0 6px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-family-primary);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgba(115, 101, 84, 0.6);
+  transition: color 0.3s ease;
+}
+
+.adventures-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #404823;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 1px;
+}
+
+.adventures-tab.active {
+  color: #404823;
+}
+
+.adventures-tab.active::after {
+  width: 100%;
+}
+
+.adventures-tab:hover:not(.active) {
+  color: #404823;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+.adventures-tab:focus:not(.active) {
+  outline: 2px solid #404823;
+  outline-offset: 2px;
+}
+
+/* Adventures List */
+.adventures-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adventures Page Card */
+.adventures-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.adventures-page-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.adventures-page-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.adventures-page-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.adventures-page-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.adventures-page-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.adventures-page-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Hover effect removed as requested */
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.adventures-page-card-image {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #4a4a4a;
+}
+
+.adventures-page-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adventures-page-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-overlay);
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.adventures-page-card-tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.adventures-page-card:hover .adventures-page-card-overlay {
+  opacity: 0;
+}
+
+.adventures-page-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.adventures-page-card-title {
+  font-family: var(--font-family-primary);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 140%;
+  color: #1c1a18;
+  margin: 0;
+}
+
+.adventures-page-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adventures-page-detail-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px; /* Mobile first - smaller gap */
+  flex-wrap: wrap;
+}
+
+.adventures-page-detail-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.adventures-page-detail-item svg {
+  width: 20px;
+  height: 20px;
+  color: #736554;
+}
+
+.adventures-page-detail-item span {
+  font-family: var(--font-family-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 140%;
+  color: #736554;
+}
+
+.adventures-page-card-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 10px;
+  width: 100%;
+  background: #4f6814;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: auto; /* Push button to the bottom of the card */
+}
+
+.adventures-page-card-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.adventures-page-card-button:hover::before {
+  left: 100%;
+}
+
+.adventures-page-card-button:hover {
+  background: #3a4f0f;
+}
+
+.adventures-page-card-button:focus {
+  outline: 2px solid #404823;
+  outline-offset: 2px;
+}
+
+.adventures-page-card-button span {
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 160%;
+  color: #f5f3ec;
+}
+
+.adventures-page-card-button svg {
+  width: 24px;
+  height: 24px;
+  color: #f5f3ec;
+  transition: transform 0.3s ease;
+}
+
+.adventures-page-card-button:hover svg {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Loading and Empty States */
+.adventures-loading,
+.adventures-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #736554;
+}
+
+/* Loading Skeleton */
+.adventures-loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.adventures-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.adventures-skeleton-image {
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 16px;
+}
+
+.adventures-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adventures-skeleton-title {
+  width: 70%;
+  height: 24px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+}
+
+.adventures-skeleton-details {
+  width: 100%;
+  height: 16px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+}
+
+.adventures-skeleton-button {
+  width: 100%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 16px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Small tablets and medium tablets (600px - 1024px) - 2x2 grid */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .adventures-top-bar {
+    display: none !important;
+  }
+
+  .adventures-content {
+    max-width: 1200px;
+    padding: 120px 24px 60px 24px;
+  }
+
+  .adventures-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .adventures-page-card {
+    width: 100%;
+    height: 100%;
+  }
+
+  .adventures-page-title {
+    font-size: 36px;
+    line-height: 42px;
+    margin-bottom: 12px;
+  }
+
+  /* Instagram title for tablet */
+  .instagram-gallery__title {
+    font-family: var(--font-family-primary);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 38px;
+    color: #1c1a18;
+    margin: 0 0 8px 0;
+  }
+
+  /* Instagram handle for tablet */
+  .instagram-gallery__handle {
+    font-family: var(--font-family-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 160%;
+  }
+
+  .adventures-page-description {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .adventures-page-detail-row {
+    gap: 16px;
+  }
+
+  .adventures-page-card-image {
+    height: 280px;
+  }
+
+  .adventures-page-card-tags {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+
+  /* Increased font sizes for tablet */
+  .adventures-page-card-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .adventures-page-detail-item span {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .adventures-page-card-button span {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+/* Desktop (1025px+) - 3x3 grid */
+@media (min-width: 1025px) {
+  .adventures-top-bar {
+    display: none !important;
+  }
+
+  .adventures-content {
+    max-width: 1200px;
+    padding: 160px 0;
+  }
+
+  .adventures-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch; /* Ensure equal heights in desktop too */
+  }
+
+  .adventures-page-card {
+    width: 100%;
+    height: 100%;
+  }
+
+  .adventures-page-title {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .adventures-page-description {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .adventures-page-detail-row {
+    gap: 16px;
+  }
+
+  .adventures-page-card-image {
+    height: 280px;
+  }
+
+  .adventures-page-card-tags {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+}

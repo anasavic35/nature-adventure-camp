@@ -1,0 +1,10 @@
+.shield-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #404823;
+}
+
+.shield-value-icon svg {
+  color: #404823;
+}

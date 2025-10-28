@@ -1,0 +1,53 @@
+.tent-icon {
+  display: inline-block;
+}
+
+.tent-path {
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+/* Default colors - dark */
+.adventure-card:not(.active) .tent-icon .tent-path {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+}
+
+/* Active colors - light */
+.adventure-card.active .tent-icon .tent-path {
+  fill: #E0DBCE;
+}
+
+/* Šator se iscrtava */
+@keyframes drawTent {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+  }
+}
+
+/* Active state animations */
+.adventure-card.active .tent-icon .tent-path {
+  animation: drawTent 1.5s ease-out forwards;
+}
+
+/* Default state - no animation */
+.adventure-card:not(.active) .tent-icon .tent-path {
+  animation: none;
+}

@@ -1,0 +1,115 @@
+.mountain-sun-icon {
+  display: inline-block;
+}
+
+.sun-circle,
+.mountains-path {
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+/* Default colors - dark */
+.adventure-card:not(.active) .mountain-sun-icon .sun-circle {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+}
+
+.adventure-card:not(.active) .mountain-sun-icon .mountains-path {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+}
+
+/* Active colors - light (without animation active yet) */
+.adventure-card.active .mountain-sun-icon .sun-circle {
+  fill: transparent;
+}
+
+.adventure-card.active .mountain-sun-icon .mountains-path {
+  fill: transparent;
+}
+
+/* Planina se iscrtava */
+@keyframes drawMountain {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+  }
+}
+
+/* Sunce se iscrtava */
+@keyframes drawSun {
+  0% {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  70% {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  100% {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+    transform: none;
+  }
+}
+
+/* Sun floating animation */
+@keyframes floatSun {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-6px) translateX(3px);
+  }
+  50% {
+    transform: translateY(-3px) translateX(6px);
+  }
+  75% {
+    transform: translateY(-6px) translateX(3px);
+  }
+}
+
+/* Active state animations */
+.adventure-card.active .mountain-sun-icon .mountains-path {
+  animation: drawMountain 1.5s ease-out forwards;
+}
+
+.adventure-card.active .mountain-sun-icon .sun-circle {
+  animation: 
+    drawSun 1s ease-out 0.5s forwards,
+    floatSun 4s ease-in-out infinite 1.5s;
+  transform-origin: center;
+}
+
+/* Default state - no animation */
+.adventure-card:not(.active) .mountain-sun-icon .sun-circle {
+  animation: none;
+}
+

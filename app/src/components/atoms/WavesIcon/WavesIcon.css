@@ -1,0 +1,116 @@
+.waves-icon {
+  display: inline-block;
+}
+
+.waves-path {
+  transition: fill 0.1s ease, stroke 0.1s ease, transform 0.1s ease;
+}
+
+/* Default colors - dark */
+.adventure-card:not(.active) .waves-icon .waves-path {
+  fill: #404823;
+  stroke: none;
+  animation: none;
+}
+
+/* Active colors - light */
+.adventure-card.active .waves-icon .waves-path {
+  fill: #E0DBCE;
+}
+
+/* Talasi se iscrtavaju */
+@keyframes drawWaves {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+    transform: none;
+  }
+}
+
+/* Talasi se pomeraju levo-desno kao pravi talasi */
+@keyframes waveFlow {
+  0% {
+    transform: translateX(0) scaleY(1) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-10px) scaleY(1.08) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(-5px) scaleY(0.95) rotate(0.5deg);
+  }
+  60% {
+    transform: translateX(5px) scaleY(1.05) rotate(-0.5deg);
+  }
+  80% {
+    transform: translateX(10px) scaleY(0.92) rotate(1deg);
+  }
+  100% {
+    transform: translateX(0) scaleY(1) rotate(0deg);
+  }
+}
+
+/* Kombinovana animacija - prvo iscrtavanje, pa kretanje */
+@keyframes wavesComplete {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  35% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #E0DBCE;
+    stroke-width: 2;
+    fill: transparent;
+    transform: none;
+  }
+  50% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+    transform: none;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #E0DBCE;
+    transform: translateX(0) scaleY(1) rotate(0deg);
+  }
+}
+
+/* Active state animations */
+.adventure-card.active .waves-icon .waves-path {
+  animation: 
+    drawWaves 1.5s ease-out forwards,
+    waveFlow 4s ease-in-out infinite 1.5s;
+  transform-origin: center center;
+}
+
+/* Default state - no animation */
+.adventure-card:not(.active) .waves-icon .waves-path {
+  animation: none;
+  transform: none;
+}

@@ -1,0 +1,158 @@
+.team-section {
+  background-color: var(--color-background);
+}
+
+.team-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.team-title {
+  font-family: var(--font-family-primary);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  font-size: 28px;
+  line-height: 140%;
+  text-align: center;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.team-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.team-content .team-card {
+  width: 100%;
+  min-height: 400px;
+}
+
+/* Mobile Slider Styles */
+.team-slider-wrapper {
+  width: 100%;
+  position: relative;
+  padding: 0 16px;
+}
+
+.team-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+}
+
+.team-slider:active {
+  cursor: grabbing;
+}
+
+.team-slider-track {
+  display: flex;
+  width: 100%;
+  will-change: transform;
+}
+
+.team-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.team-slide .team-card {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Dot Indicators */
+.team-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0 16px;
+}
+
+.team-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(115, 101, 84, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  outline: none;
+}
+
+.team-dot:hover {
+  background-color: rgba(115, 101, 84, 0.6);
+  transform: scale(1.2);
+}
+
+.team-dot.active {
+  background-color: #404823;
+  transform: scale(1.3);
+}
+
+.team-dot:focus-visible {
+  outline: 2px solid #404823;
+  outline-offset: 2px;
+}
+
+.team-loading,
+.team-error {
+  text-align: center;
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  color: var(--color-primary-inactive);
+  padding: 20px;
+}
+
+.team-error {
+  color: #eb5757;
+}
+
+/* Tablet and desktop styles */
+@media (min-width: 768px) {
+  .team-title {
+    font-size: 32px; /* Increased from 28px */
+  }
+
+  .team-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .team-content .team-card {
+    min-height: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-title {
+    font-size: 28px;
+  }
+
+  .team-content {
+    gap: 32px;
+    padding: 0 32px;
+  }
+
+  .team-content .team-card {
+    max-width: 300px;
+    min-height: 400px;
+  }
+}

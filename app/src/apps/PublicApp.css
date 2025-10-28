@@ -1,0 +1,8 @@
+/* PublicApp specific styles */
+
+/* Hide mobile language toggle on tablet and desktop - it's now in TopNavigation */
+@media (min-width: 768px) {
+  .mobile-language-toggle {
+    display: none !important;
+  }
+}

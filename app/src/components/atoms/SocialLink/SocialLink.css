@@ -1,0 +1,45 @@
+/* Social Link */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: all var(--transition-normal, 0.2s ease-in-out);
+  border-radius: 4px;
+  /* padding: 10px; */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.social-link:hover {
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.social-link:focus {
+  outline: 2px solid var(--color-primary, #184A43);
+  outline-offset: 2px;
+}
+
+.social-link:active {
+  transform: translateY(0);
+}
+
+/* Platform specific styles */
+.social-link--instagram:hover {
+  color: #E4405F;
+}
+
+.social-link--facebook:hover {
+  color: #1877F2;
+}
+
+.social-link--gmail:hover {
+  color: #EA4335;
+}
+
+.social-link--whatsapp:hover {
+  color: #25D366;
+}

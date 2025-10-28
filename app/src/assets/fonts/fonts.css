@@ -1,0 +1,50 @@
+/* Satoshi font faces */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./Satoshi-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./Satoshi-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./Satoshi-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Font family declarations */
+.font-satoshi {
+  font-family: 'Satoshi', sans-serif;
+}
+
+/* Base font styles */
+body {
+  font-family: 'Satoshi', sans-serif;
+}
+
+/* Specific font weights for different components */
+.font-satoshi-regular {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 400;
+}
+
+.font-satoshi-medium {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 500;
+}
+
+.font-satoshi-bold {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+}

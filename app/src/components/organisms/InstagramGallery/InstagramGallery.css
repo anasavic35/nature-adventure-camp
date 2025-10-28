@@ -1,0 +1,222 @@
+.instagram-gallery {
+  width: 100%;
+  margin: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  transform: var(--instagram-fade-transform);
+  transition: opacity var(--instagram-fade-duration) ease,
+    transform var(--instagram-fade-duration) ease;
+}
+
+.instagram-gallery.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.instagram-gallery__content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.instagram-gallery__header {
+  /* background-color: #f5f5f0; */
+  padding: var(--instagram-header-padding);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--instagram-header-gap);
+  margin-bottom: var(--instagram-header-margin-bottom);
+}
+
+.instagram-gallery__title {
+  font-family: var(--font-family-primary);
+  font-size: var(--instagram-title-font-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-dark);
+  line-height: 1.2;
+  text-align: left;
+  margin: 0;
+}
+
+.instagram-gallery__handle {
+  font-family: var(--font-family-primary);
+  font-weight: var(--instagram-handle-font-weight);
+  font-size: var(--instagram-handle-font-size);
+  color: var(--color-text-dark);
+  margin: 0;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color var(--transition-slow);
+  display: inline-block;
+}
+
+.instagram-gallery__handle:hover {
+  text-decoration: underline;
+}
+
+.instagram-gallery__handle:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.instagram-gallery__slider {
+  background-color: var(--instagram-slider-bg-color);
+  height: var(--instagram-slider-height);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.instagram-gallery__track {
+  display: flex;
+  animation: scroll var(--instagram-animation-duration) linear infinite;
+  animation-timing-function: linear;
+  height: 100%;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  animation-play-state: running;
+  animation-fill-mode: both;
+  -webkit-transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000px;
+}
+
+.instagram-gallery__slide {
+  flex: 0 0 auto;
+  width: var(--instagram-slide-width);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.instagram-gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.instagram-gallery__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--instagram-overlay-color);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.instagram-gallery__loading,
+.instagram-gallery__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-dark);
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .instagram-gallery__slider {
+    height: var(--instagram-slider-height-tablet);
+  }
+
+  .instagram-gallery__slide {
+    width: var(--instagram-slide-width-tablet);
+  }
+
+  .instagram-gallery__track {
+    animation: scroll var(--instagram-animation-duration-tablet) linear infinite;
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .instagram-gallery__header {
+    padding: var(--instagram-header-padding-desktop);
+  }
+
+  .instagram-gallery__title {
+    font-family: var(--font-family-primary);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 38px;
+    color: #1c1a18;
+    margin: 0 0 8px 0;
+  }
+
+  .instagram-gallery__handle {
+    font-family: var(--font-family-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 160%;
+  }
+
+  .instagram-gallery__slider {
+    height: var(--instagram-slider-height-desktop);
+  }
+
+  .instagram-gallery__slide {
+    width: var(--instagram-slide-width-desktop);
+  }
+
+  .instagram-gallery__track {
+    animation: scroll var(--instagram-animation-duration-desktop) linear
+      infinite;
+  }
+}
+
+/* Large Desktop (1025px+) - Tablet optimization */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .instagram-gallery__slider {
+    height: 450px;
+  }
+}
+
+/* iOS Safari specific optimizations */
+@supports (-webkit-touch-callout: none) {
+  .instagram-gallery__track {
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    transform: translateZ(0);
+  }
+}
+
+/* Disable animation on devices that prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .instagram-gallery__track {
+    animation: none;
+  }
+}

@@ -1,0 +1,99 @@
+/* OurCampSection styles */
+.ourcamp-section {
+  background: var(--color-background);
+  padding: 0 16px;
+  margin-bottom: 56px;
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) {
+  .ourcamp-section {
+    padding: 0 var(--padding-tablet);
+  }
+  d
+  /* Tablet font size adjustments */
+  .ourcamp-title {
+    font-size: 32px; /* Increased from 28px */
+  }
+
+  .ourcamp-text {
+    font-size: 18px; /* Increased from 16px */
+  }
+}
+
+.ourcamp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ourcamp-title {
+  font-family: var(--font-family-primary);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 140%;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.ourcamp-text {
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-card-detail-text);
+  margin-bottom: 28px;
+  max-width: 600px;
+}
+
+/* === AUTO-SWIPE CAROUSEL === */
+.ourcamp-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.ourcamp-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 0;
+  margin-left: -8px; /* prevent rounded corner clipping on first slide */
+  animation: autoSwipe 40s linear infinite;
+}
+
+.ourcamp-slide {
+  flex: 0 0 72%;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ourcamp-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes autoSwipe {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .ourcamp-slide {
+    flex-basis: 38%;
+    height: 280px;
+  }
+  .ourcamp-track {
+    gap: 20px;
+    margin-left: -10px;
+  }
+}

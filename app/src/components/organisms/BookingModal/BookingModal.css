@@ -1,0 +1,573 @@
+/* Booking Modal Overlay */
+.booking-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.booking-modal-overlay.closing {
+  animation: fadeOut 0.3s ease-in;
+  pointer-events: none; /* Sprečava višestruki klik tokom animacije */
+}
+
+/* Booking Modal - Mobile First */
+.booking-modal {
+  /* Modal palette (Neutral - matches app) */
+  --modal-bg: #faf9f4;
+  --modal-input-bg: #f5f3ec;
+  --modal-input-border: #d9d4c8;
+  --modal-input-border-focus: #4f6814;
+  --modal-input-text: #1c1a18;
+  --modal-input-placeholder: #736554;
+  --modal-text: #1c1a18;
+  --modal-subtext: #736554;
+  --modal-button-bg: #404823;
+  --modal-button-hover: #3a3e2d;
+  --modal-button-text: #faf9f4;
+  position: relative;
+  width: 100%; /* Mobile first - full width */
+  min-width: 320px; /* Minimum width for mobile */
+  max-height: 85vh;
+  background: var(--modal-bg);
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center align za mobile */
+  padding: 16px; /* Mobile first padding - jednak sa svih strana */
+  box-sizing: border-box;
+  animation: slideUp 0.3s ease-out;
+  overflow-y: auto;
+  scroll-padding-top: 24px; /* Bolji scroll padding */
+}
+
+.booking-modal.closing {
+  animation: slideDown 0.3s ease-in;
+}
+
+/* Tablet and Desktop - Mobile First Approach */
+@media (min-width: 768px) {
+  .booking-modal {
+    padding: var(--padding-tablet);
+  }
+
+  .booking-modal-overlay {
+    align-items: center;
+  }
+
+  .booking-modal {
+    width: 500px; /* Tablet width */
+    border-radius: 16px; /* Full rounded corners on larger screens */
+    align-items: flex-start; /* Left align on larger screens */
+    max-height: 70vh;
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .booking-modal-form {
+    gap: 28px; /* Srednji gap za tablet */
+  }
+
+  .booking-modal-inputs {
+    gap: 16px; /* Srednji input gap za tablet */
+  }
+
+  .booking-modal-form {
+    padding: 0 0 16px; /* Veći padding na tablet */
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-modal {
+    width: 600px; /* Desktop width */
+    padding: 24px; /* More padding on desktop */
+  }
+
+  .booking-modal-form {
+    gap: 32px; /* Veći gap na desktop - prirodniji */
+  }
+
+  .booking-modal-inputs {
+    gap: 20px; /* Veći input gap na desktop */
+  }
+
+  .booking-modal-description {
+    margin-bottom: 24px; /* Larger margin on desktop */
+  }
+
+  .booking-modal-form {
+    padding: 0 0 20px; /* Veći padding na desktop */
+  }
+}
+
+/* Modal Header */
+.booking-modal-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 0 16px 0;
+  gap: 10px;
+  width: 100%; /* Mobile first - full width */
+  height: 32px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.booking-modal-close {
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--tour-detail-text);
+  transition: opacity 0.2s ease;
+}
+
+.booking-modal-close:hover {
+  opacity: 0.7;
+}
+
+.booking-modal-close:focus {
+  outline: 2px solid var(--tour-detail-focus-outline);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Modal Content */
+.booking-modal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 0 16px;
+  gap: 4px;
+  width: 100%; /* Mobile first - full width */
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.booking-modal-title {
+  width: 100%; /* Mobile first - full width */
+  height: auto;
+  font-family: var(--font-family-primary);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  color: var(--modal-text);
+  margin: 0 0 8px 0; /* Dodat margin-bottom za bolju hijerarhiju */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.booking-modal-description {
+  width: 100%; /* Mobile first - full width */
+  min-height: auto;
+  font-family: "Montserrat", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  color: var(--modal-subtext);
+  margin: 0 0 16px 0; /* Dodat margin-bottom da se ne lepi uz input */
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Form - Mobile First */
+.booking-modal-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 12px; /* Smanjen padding na dnu */
+  gap: 24px; /* Kompaktniji razmak za mobile */
+  width: 100%; /* Mobile first - full width */
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.booking-modal-inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px; /* Kompaktniji razmak za mobile */
+  width: 100%;
+}
+
+.booking-modal-input-group {
+  position: relative;
+  width: 100%;
+  padding-bottom: 0; /* error space handled by static helper line */
+}
+
+.booking-modal-input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--modal-input-border);
+  border-radius: 8px;
+  background: var(--modal-input-bg);
+  font-family: var(--font-family-primary);
+  font-size: 15px; /* Povećan font-size za bolju čitljivost */
+  color: var(--modal-input-text);
+  padding: 20px 14px 6px 14px; /* Povećan padding gore za bolji balans */
+  transition: all 0.2s ease;
+}
+
+.booking-modal-input::placeholder {
+  color: transparent; /* sakrij placeholder da ne smeta labeli */
+}
+
+.booking-modal-label {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  font-size: 14px;
+  color: var(--modal-input-placeholder);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: var(--modal-input-bg);
+  padding: 0 4px;
+}
+
+/* Efekat "float up" */
+.booking-modal-input:focus + .booking-modal-label,
+.booking-modal-input:not(:placeholder-shown) + .booking-modal-label {
+  top: 4px;
+  font-size: 10px;
+  color: var(--modal-input-border-focus);
+}
+
+.booking-modal-input:hover:not(:focus):not(:disabled) {
+  border-color: var(--modal-input-text);
+}
+
+.booking-modal-input:focus {
+  outline: none;
+  border-color: #404823; /* Direktna boja umesto varijable */
+  box-shadow: 0 0 0 2px rgba(64, 72, 35, 0.15); /* Suptilniji, topliji shadow */
+}
+
+.booking-modal-input:disabled {
+  background-color: rgba(245, 243, 236, 0.5);
+  color: var(--modal-input-placeholder);
+  cursor: not-allowed;
+  border-color: var(--modal-input-border);
+  opacity: 0.6;
+}
+
+.booking-modal-input:disabled + .booking-modal-label {
+  color: var(--modal-input-placeholder);
+  opacity: 0.6;
+}
+
+.booking-modal-input.error {
+  border: 1px solid #eb5757; /* Suptilniji error border */
+  box-shadow: none; /* Bez shadow-a za suptilniji izgled */
+}
+
+.booking-modal-input.error:focus {
+  border: 1px solid #eb5757;
+  box-shadow: 0 0 0 1px rgba(235, 87, 87, 0.1); /* Suptilniji shadow */
+}
+
+/* Phone input validation is handled on the element (TSX), not in CSS. */
+
+.booking-modal-error {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: block;
+  font-family: var(--font-family-primary);
+  font-size: 12px; /* Povećan font-size za bolju čitljivost */
+  font-weight: 400; /* Normal weight */
+  line-height: 14px; /* Bolji line height */
+  color: #eb5757; /* Crvena boja ali suptilnija */
+  margin-top: 4px; /* Manji margin */
+  min-height: 14px; /* Reserve height */
+  opacity: 0.9; /* Malo transparentniji */
+}
+
+/* Submit Button - Mobile First */
+.booking-modal-submit {
+  width: 100%; /* Mobile first - full width */
+  height: var(--tour-detail-button-height);
+  /* Match TourDetail button exactly */
+  background-color: var(--tour-detail-button-bg);
+  color: var(--tour-detail-button-text);
+  border: none;
+  border-radius: var(--tour-detail-button-radius);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--tour-detail-gap-md);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--tour-detail-button-text-size);
+  line-height: var(--line-height-normal);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+  flex: none;
+  order: 3;
+  align-self: stretch;
+  flex-grow: 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.booking-modal-submit:hover {
+  background-color: var(--tour-detail-button-hover);
+}
+
+.booking-modal-submit:active {
+  transform: translateY(0);
+}
+
+.booking-modal-submit:focus {
+  outline: 2px solid var(--tour-detail-focus-outline);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.booking-modal-submit:disabled {
+  background-color: #6a6a6a; /* Siva boja za disabled */
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner */
+.booking-modal-submit.loading::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.booking-modal-submit svg {
+  width: var(--tour-detail-list-icon-size);
+  height: var(--tour-detail-list-icon-size);
+  color: var(--tour-detail-button-text);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Mobile styles are now in the base styles (mobile-first approach) */
+
+/* Keyframes for tablet/desktop animation */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Success Screen Styles */
+.booking-modal-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  gap: 32px;
+  width: 100%;
+  min-height: 300px;
+  animation: fadeInSuccess 0.5s ease-out;
+}
+
+@media (min-width: 768px) {
+  .booking-modal-success {
+    min-height: 350px;
+    padding: 0;
+  }
+}
+
+.booking-modal-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceIn 0.6s ease-out 0.2s both;
+}
+
+.booking-modal-success-message {
+  font-family: var(--font-family-primary);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  text-align: center;
+  color: #404823;
+  margin: 0;
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+@media (min-width: 768px) {
+  .booking-modal-success-message {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+/* Success Footprints Animation */
+.success-footprints .footprint-left,
+.success-footprints .footprint-right {
+  fill: #404823;
+  stroke: none;
+}
+
+.success-footprints .footprint-left {
+  animation: drawFootprintSuccess 1.5s ease-out forwards,
+    walkingSuccess 1.2s ease-in-out infinite 1.5s;
+}
+
+.success-footprints .footprint-right {
+  animation: drawFootprintSuccess 1.5s ease-out 0.3s forwards,
+    walkingSuccess 1.2s ease-in-out infinite 1.8s;
+}
+
+/* Success Animations */
+@keyframes fadeInSuccess {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawFootprintSuccess {
+  0% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    stroke: #404823;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  70% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: #404823;
+    stroke-width: 2;
+    fill: transparent;
+  }
+  100% {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    stroke: none;
+    fill: #404823;
+  }
+}
+
+@keyframes walkingSuccess {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}

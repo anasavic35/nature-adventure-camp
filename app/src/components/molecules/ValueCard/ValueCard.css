@@ -1,0 +1,171 @@
+.value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 16px;
+  justify-content: space-around;
+  position: relative;
+  flex: 0 0 220px;
+  width: 220px;
+  height: 200px;
+
+  background: #e0dbce;
+  border-radius: 16px;
+  cursor: pointer;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .value-card {
+    transition: none;
+  }
+
+  .value-card-description .word-highlight {
+    transition: none;
+  }
+
+  .value-card-description .word-base {
+    transition: none;
+  }
+}
+
+.value-card:focus-visible {
+  outline: 2px solid #404823;
+  outline-offset: 4px;
+}
+
+.value-card.active {
+  background: #404823;
+}
+
+.value-card.active .value-card-description {
+  color: #e0dbce !important;
+}
+
+.value-card.active .value-card-icon,
+.value-card.active .value-card-arrow,
+.value-card.active .value-card-title {
+  display: none;
+}
+
+.value-card.active .value-card-text {
+  text-align: center;
+  width: 100%;
+}
+
+.value-card.active .value-card-description {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #e0dbce;
+}
+
+/* Calmer paint-sweep effect */
+.value-card-description .word {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  margin-right: 4px; /* ensure words don't stick together */
+}
+
+.value-card-description .word-base {
+  color: rgba(224, 219, 206, 0.35); /* lower base contrast for clearer sweep */
+  transition: color 0.3s ease;
+}
+
+.value-card-description .word-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #faf9f4; /* brighter highlight for stronger contrast */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.value-card-description .word.on .word-highlight {
+  clip-path: inset(0 0 0 0);
+}
+
+.value-card-description .word.active .word-base {
+  color: #e0dbce; /* final settled color after sweep */
+}
+
+.value-card-icon {
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  color: #404823;
+}
+
+.value-card-icon svg {
+  color: #404823;
+}
+
+.value-card-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.value-card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 4px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.value-card-title {
+  width: 100%;
+  height: auto;
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 140%;
+  text-align: left;
+  color: #404823;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  margin: 0;
+}
+
+.value-card-description {
+  height: auto;
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  text-align: left;
+  color: #404823;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+  margin: 0;
+}
+
+.value-card-arrow {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+  color: #404823;
+}
