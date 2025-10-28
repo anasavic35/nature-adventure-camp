@@ -140,12 +140,6 @@ WHERE name_sr IS NULL OR description_sr IS NULL OR location_sr IS NULL;
 
 ## 🔑 Gemini API Setup
 
-API ključ je već konfigurisan u `app/.env`:
-
-```
-REACT_APP_GEMINI_API_KEY=AIzaSyBl4A4uxDAf9AR7s6q2EQeLK2UKIe0N24M
-```
-
 **Besplatno:**
 
 - 15 zahteva po minuti
