@@ -126,7 +126,7 @@
 /* Tablet and desktop styles */
 @media (min-width: 768px) {
   .team-title {
-    font-size: 32px; /* Increased from 28px */
+    font-size: 36px;
   }
 
   .team-content {
