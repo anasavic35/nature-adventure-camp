@@ -18,7 +18,7 @@ A modern web platform for discovering and booking outdoor activities such as hik
 
 ## 🧰 Tech Stack
 
-- React (Vite + TypeScript)
+- React (Create React App + TypeScript)
 - Supabase (database & storage)
 - Netlify (hosting & CI/CD)
 - CSS Modules / Custom design system
@@ -47,15 +47,15 @@ VITE_GEMINI_API_KEY=your_gemini_key
 # (You can find your Supabase credentials in your Supabase Dashboard → Project Settings → API.)
 
 # 4️⃣ Start the development server
-npm run dev
-# The app will run at http://localhost:5173 by default.
+npm start
+# The app will run at http://localhost:3000 by default.
 
 # 🏗️ Build for Production
 # To create an optimized build for deployment:
 npm run build
 
-# To preview the production build locally:
-npm run preview
+# To run tests (optional):
+npm test
 
 # 🧩 Environment & Deployment
 # Main branch → Production site (Netlify auto-deploy)
