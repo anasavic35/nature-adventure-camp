@@ -17,6 +17,11 @@ import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { supabase } from "../../lib/supabaseClient";
 import { useNavigate } from "react-router-dom";
+import {
+  convertToWebPOptimized,
+  formatFileSize,
+  calculateCompressionRatio,
+} from "../../utils/imageConversion";
 
 interface Value {
   id: string;
@@ -50,6 +55,8 @@ function Values() {
   });
   const [addLoading, setAddLoading] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
+  const [editImageUploading, setEditImageUploading] = useState(false);
+  const [addImageUploading, setAddImageUploading] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -98,7 +105,7 @@ function Values() {
     }
 
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("values")
         .delete()
         .eq("id", valueToDelete.id)
@@ -205,10 +212,65 @@ function Values() {
     setAddError(null);
   };
 
-  const handleAddImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAddImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = event.target.files?.[0];
-    if (file) {
-      setAddFormData((prev) => ({ ...prev, icon: file.name }));
+    if (!file) return;
+
+    try {
+      setAddImageUploading(true);
+      setAddError(null);
+
+      // Convert to WebP format with size optimization
+      console.log(`Original file size: ${formatFileSize(file.size)}`);
+      const webpFile = await convertToWebPOptimized(file, 500);
+      console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
+
+      const compressionRatio = calculateCompressionRatio(
+        file.size,
+        webpFile.size
+      );
+      console.log(
+        `Compression ratio: ${(compressionRatio * 100).toFixed(1)}% reduction`
+      );
+
+      // Create unique file name with .webp extension
+      const fileName = `${Date.now()}-${Math.random()
+        .toString(36)
+        .substring(7)}.webp`;
+
+      // Upload WebP file to Supabase Storage
+      const { error } = await supabase.storage
+        .from("values_images")
+        .upload(fileName, webpFile, {
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (error) {
+        console.error("Error uploading image:", error);
+        setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
+        return;
+      }
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from("values_images")
+        .getPublicUrl(fileName);
+
+      // Update form data with the public URL
+      setAddFormData((prev) => ({
+        ...prev,
+        icon: urlData.publicUrl,
+      }));
+
+      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+    } catch (error) {
+      console.error("Error:", error);
+      setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
+    } finally {
+      setAddImageUploading(false);
     }
   };
 
@@ -252,18 +314,66 @@ function Values() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // For now, we'll just store the file name or a placeholder URL
-    // In a real application, you would upload to Supabase Storage
-    setEditFormData((prev) => ({
-      ...prev,
-      icon: file.name,
-    }));
+    try {
+      setEditImageUploading(true);
+      setEditError(null);
+
+      // Convert to WebP format with size optimization
+      console.log(`Original file size: ${formatFileSize(file.size)}`);
+      const webpFile = await convertToWebPOptimized(file, 500);
+      console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
+
+      const compressionRatio = calculateCompressionRatio(
+        file.size,
+        webpFile.size
+      );
+      console.log(
+        `Compression ratio: ${(compressionRatio * 100).toFixed(1)}% reduction`
+      );
+
+      // Create unique file name with .webp extension
+      const fileName = `${Date.now()}-${Math.random()
+        .toString(36)
+        .substring(7)}.webp`;
+
+      // Upload WebP file to Supabase Storage
+      const { error } = await supabase.storage
+        .from("values_images")
+        .upload(fileName, webpFile, {
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (error) {
+        console.error("Error uploading image:", error);
+        setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
+        return;
+      }
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from("values_images")
+        .getPublicUrl(fileName);
+
+      // Update form data with the public URL
+      setEditFormData((prev) => ({
+        ...prev,
+        icon: urlData.publicUrl,
+      }));
+
+      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+    } catch (error) {
+      console.error("Error:", error);
+      setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
+    } finally {
+      setEditImageUploading(false);
+    }
   };
 
   // Test function to check Supabase connection
   const testSupabaseConnection = async () => {
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("values")
         .select("count", { count: "exact", head: true });
     } catch (error) {
@@ -886,11 +996,13 @@ function Values() {
                 onChange={handleImageUpload}
                 style={{ display: "none" }}
                 id="icon-upload"
+                disabled={editImageUploading}
               />
               <label htmlFor="icon-upload">
                 <Button
                   component="span"
                   variant="outlined"
+                  disabled={editImageUploading}
                   sx={{
                     borderRadius: "12px",
                     textTransform: "none",
@@ -903,7 +1015,9 @@ function Values() {
                     },
                   }}
                 >
-                  {editFormData.icon
+                  {editImageUploading
+                    ? "Uploading..."
+                    : editFormData.icon
                     ? editFormData.icon
                     : "Kliknite da odaberete sliku"}
                 </Button>
@@ -1084,11 +1198,13 @@ function Values() {
                 onChange={handleAddImageUpload}
                 style={{ display: "none" }}
                 id="add-icon-upload"
+                disabled={addImageUploading}
               />
               <label htmlFor="add-icon-upload">
                 <Button
                   component="span"
                   variant="outlined"
+                  disabled={addImageUploading}
                   sx={{
                     borderRadius: "12px",
                     textTransform: "none",
@@ -1101,7 +1217,9 @@ function Values() {
                     },
                   }}
                 >
-                  {addFormData.icon
+                  {addImageUploading
+                    ? "Uploading..."
+                    : addFormData.icon
                     ? addFormData.icon
                     : "Kliknite da odaberete sliku"}
                 </Button>

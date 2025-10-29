@@ -26,7 +26,7 @@ import { supabase } from "../../lib/supabaseClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 import {
-  convertToWebP,
+  convertToWebPOptimized,
   formatFileSize,
   calculateCompressionRatio,
 } from "../../utils/imageConversion";
@@ -494,9 +494,9 @@ function Activities() {
       setEditImageUploading(true);
       setEditError(null);
 
-      // Convert to WebP format
+      // Convert to WebP format with size optimization
       console.log(`Original file size: ${formatFileSize(file.size)}`);
-      const webpFile = await convertToWebP(file, 0.8);
+      const webpFile = await convertToWebPOptimized(file, 500);
       console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
 
       const compressionRatio = calculateCompressionRatio(
@@ -513,7 +513,7 @@ function Activities() {
         .substring(7)}.webp`;
 
       // Upload WebP file to Supabase Storage
-      const { data, error } = await supabase.storage
+      const { error } = await supabase.storage
         .from("activities")
         .upload(fileName, webpFile, {
           cacheControl: "3600",
@@ -677,9 +677,9 @@ function Activities() {
       setAddImageUploading(true);
       setAddError(null);
 
-      // Convert to WebP format
+      // Convert to WebP format with size optimization
       console.log(`Original file size: ${formatFileSize(file.size)}`);
-      const webpFile = await convertToWebP(file, 0.8);
+      const webpFile = await convertToWebPOptimized(file, 500);
       console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
 
       const compressionRatio = calculateCompressionRatio(
@@ -696,7 +696,7 @@ function Activities() {
         .substring(7)}.webp`;
 
       // Upload WebP file to Supabase Storage
-      const { data, error } = await supabase.storage
+      const { error } = await supabase.storage
         .from("activities")
         .upload(fileName, webpFile, {
           cacheControl: "3600",

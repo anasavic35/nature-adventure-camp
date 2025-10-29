@@ -12,7 +12,7 @@ import "./TourCard.css";
 
 interface Tag {
   id: string;
-  name?: string; // Old field for backward compatibility
+  name?: string;
   name_sr?: string;
   name_bs?: string;
   name_de?: string;
