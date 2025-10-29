@@ -221,6 +221,7 @@
   .team-card-name {
     width: 100%;
     height: auto;
+    font-size: 32px;
   }
 
   .team-card-description-container {
