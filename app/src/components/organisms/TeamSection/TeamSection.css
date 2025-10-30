@@ -142,10 +142,6 @@
 }
 
 @media (min-width: 1024px) {
-  .team-title {
-    font-size: 28px;
-  }
-
   .team-content {
     gap: 32px;
     padding: 0 32px;

@@ -3,40 +3,44 @@
   background: var(--color-background);
   padding: 0 16px;
   margin-bottom: 56px;
+
+  .ourcamp-title {
+    font-size: 28px;
+    margin-bottom: 8px;
+    text-align: center;
+    line-height: 140%;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    font-family: var(--font-family-primary);
+  }
+
+  .ourcamp-text {
+    font-size: 18px;
+    font-family: var(--font-family-primary);
+    color: var(--color-card-detail-text);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
 }
 
 /* Tablet adjustments */
 @media (min-width: 768px) {
   .ourcamp-section {
     padding: 0 var(--padding-tablet);
-  }
 
-  .ourcamp-text {
-    font-size: 18px; /* Increased from 16px */
+    .ourcamp-title {
+      font-size: 36px;
+    }
+
+    .ourcamp-text {
+      font-size: 20px;
+    }
   }
 }
 
 .ourcamp-container {
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.ourcamp-title {
-  font-family: var(--font-family-primary);
-  font-weight: 500;
-  font-size: 36px;
-  line-height: 140%;
-  color: var(--color-text-dark);
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.ourcamp-text {
-  font-family: var(--font-family-primary);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--color-card-detail-text);
-  margin-bottom: 28px;
 }
 
 /* === AUTO-SWIPE CAROUSEL === */
