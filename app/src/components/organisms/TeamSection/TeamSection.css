@@ -126,7 +126,7 @@
 /* Tablet and desktop styles */
 @media (min-width: 768px) {
   .team-title {
-    font-size: 32px; /* Increased from 28px */
+    font-size: 36px;
   }
 
   .team-content {
@@ -134,25 +134,44 @@
     flex-direction: row;
     justify-content: center;
     gap: 20px;
+    flex-wrap: wrap;
   }
 
   .team-content .team-card {
-    min-height: 400px;
+    flex: 1 1 calc(50% - 10px);
   }
 }
 
 @media (min-width: 1024px) {
-  .team-title {
-    font-size: 28px;
+  .team-container {
+    padding: 0 32px;
   }
 
   .team-content {
     gap: 32px;
-    padding: 0 32px;
   }
 
   .team-content .team-card {
-    max-width: 300px;
-    min-height: 400px;
+    flex: 1 1 calc(50% - 16px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .team-container {
+    padding: 0 110px;
+  }
+
+  .team-content .team-card {
+    flex: 1 1 calc(50% - 16px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .team-slider-wrapper {
+    padding: 0;
+  }
+
+  .team-dots {
+    padding: 0;
   }
 }

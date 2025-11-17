@@ -104,7 +104,7 @@ const PublicAdventures = () => {
             )
           `
           )
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: true });
 
         if (toursError) throw toursError;
 
@@ -126,7 +126,7 @@ const PublicAdventures = () => {
             )
           `
           )
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: true });
 
         if (activitiesError) throw activitiesError;
 

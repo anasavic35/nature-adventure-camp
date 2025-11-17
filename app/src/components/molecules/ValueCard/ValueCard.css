@@ -169,3 +169,13 @@
   flex-grow: 0;
   color: #404823;
 }
+
+@media (min-width: 768px) {
+  .value-card-title {
+    font-size: 20px;
+  }
+
+  .value-card-description {
+    font-size: 16px;
+  }
+}

@@ -78,7 +78,7 @@
   }
 
   .values-title {
-    font-size: 32px; /* Increased from 28px */
+    font-size: 36px;
   }
 
   .values-content {
@@ -89,10 +89,6 @@
 @media (min-width: 1024px) {
   .values-section {
     padding: 64px var(--padding-tablet);
-  }
-
-  .values-title {
-    font-size: 28px;
   }
 
   .values-content {

@@ -1,3 +1,4 @@
+/* Mobile styles - Flip card behavior */
 .team-card {
   position: relative;
   width: 100%;
@@ -9,7 +10,6 @@
   align-items: flex-start;
   background: var(--color-card-background);
   border-radius: 24px;
-  overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
 }
@@ -18,6 +18,7 @@
   transform: translateY(-5px);
 }
 
+/* Mobile: Flip card sides */
 .team-card-front,
 .team-card-back {
   position: absolute;
@@ -30,6 +31,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  overflow: hidden;
   transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
@@ -53,6 +55,7 @@
   opacity: 0;
   transform: scale(0.95) translateY(10px);
   z-index: 1;
+  position: relative;
 }
 
 .team-card.flipped .team-card-front {
@@ -72,7 +75,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   border-radius: 24px;
+  display: block;
 }
 
 .team-card-image-overlay {
@@ -95,6 +100,7 @@
   height: 100%;
   color: var(--color-primary-inactive);
   font-family: var(--font-family-primary);
+  background: var(--color-card-background);
 }
 
 .team-card-back-arrow-container {
@@ -118,6 +124,11 @@
 
 .team-card-back-arrow-icon {
   color: var(--color-accent);
+}
+
+/* Hide desktop layout on mobile */
+.team-card-desktop-layout {
+  display: none;
 }
 
 .team-card-header {
@@ -213,30 +224,133 @@
   color: var(--color-accent);
 }
 
-@media (max-width: 768px) {
-  .team-card-header {
+/* Tablet and Desktop styles - Side by side layout */
+@media (min-width: 768px) {
+  .team-card {
+    cursor: default;
+  }
+
+  .team-card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Hide mobile flip card elements on tablet/desktop */
+  .team-card-front,
+  .team-card-back {
+    display: none;
+  }
+
+  /* Show desktop layout */
+  .team-card-desktop-layout {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Left side: Text content */
+  .team-card-desktop-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+    background: var(--color-card-background);
+    z-index: 2;
+    min-width: 250px;
+  }
+
+  /* Right side: Image */
+  .team-card-desktop-image {
+    flex: 1.3;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .team-card-desktop-image .team-card-image {
+    width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    display: block;
+  }
+
+  .team-card-desktop-image .team-card-image-overlay {
+    border-radius: 0;
+  }
+
+  .team-card-desktop-image .team-card-no-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .team-card-desktop-content .team-card-header {
     width: 100%;
   }
 
-  .team-card-name {
+  .team-card-desktop-content .team-card-name {
     width: 100%;
     height: auto;
+    font-size: 32px;
   }
 
-  .team-card-description-container {
+  .team-card-desktop-content .team-card-description-container {
     width: 100%;
+    flex: 1;
   }
 
-  .team-card-description {
+  .team-card-desktop-content .team-card-description {
     width: 100%;
     height: auto;
+    font-size: 16px;
+  }
+}
+
+/* Desktop larger screens */
+@media (min-width: 1024px) {
+  .team-card {
+    min-height: 380px;
   }
 
-  .team-card-arrow-container {
-    width: 100%;
+  .team-card-desktop-content {
+    padding: 40px;
   }
 
-  .team-card-arrow {
-    width: 100%;
+  .team-card-desktop-content .team-card-name {
+    font-size: 36px;
+  }
+
+  .team-card-desktop-content .team-card-description {
+    font-size: 18px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+  .team-card {
+    min-height: 500px;
+  }
+
+  .team-card-desktop-content {
+    flex: 1;
+    max-width: 420px;
+  }
+  
+  .team-card-desktop-image {
+    flex: 1.6;
+  }
+
+  .team-card-desktop-image .team-card-image {
+    min-height: 500px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }

@@ -54,7 +54,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ member, className = "" }) => {
       className={`team-card ${className} ${isFlipped ? "flipped" : ""}`}
       role="listitem"
     >
-      {/* Front side - Original content */}
+      {/* Mobile: Front side - Text content */}
       <div className="team-card-front">
         {/* Header with name */}
         <div className="team-card-header">
@@ -66,7 +66,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ member, className = "" }) => {
           <p className="team-card-description">{getLocalizedDescription()}</p>
         </div>
 
-        {/* Arrow icon */}
+        {/* Arrow icon - only visible on mobile */}
         <button
           className="team-card-arrow-container"
           onClick={handleArrowClick}
@@ -85,7 +85,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ member, className = "" }) => {
         </button>
       </div>
 
-      {/* Back side - Image */}
+      {/* Mobile: Back side - Image */}
       <div className="team-card-back">
         {member.image_url ? (
           <>
@@ -102,7 +102,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ member, className = "" }) => {
           </div>
         )}
 
-        {/* Arrow icon on back side */}
+        {/* Arrow icon on back side - only visible on mobile */}
         <button
           className="team-card-arrow-container team-card-back-arrow-container"
           onClick={handleArrowClick}
@@ -119,6 +119,37 @@ const TeamCard: React.FC<TeamCardProps> = ({ member, className = "" }) => {
             />
           </div>
         </button>
+      </div>
+
+      {/* Tablet/Desktop: Side-by-side layout */}
+      <div className="team-card-desktop-layout">
+        {/* Left side: Text content */}
+        <div className="team-card-desktop-content">
+          <div className="team-card-header">
+            <h3 className="team-card-name">{member.nameSurname}</h3>
+          </div>
+          <div className="team-card-description-container">
+            <p className="team-card-description">{getLocalizedDescription()}</p>
+          </div>
+        </div>
+
+        {/* Right side: Image */}
+        <div className="team-card-desktop-image">
+          {member.image_url ? (
+            <>
+              <img
+                src={member.image_url}
+                alt={member.nameSurname}
+                className="team-card-image"
+              />
+              <div className="team-card-image-overlay"></div>
+            </>
+          ) : (
+            <div className="team-card-no-image">
+              <p>No image available</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

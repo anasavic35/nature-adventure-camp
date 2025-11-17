@@ -140,7 +140,7 @@
   --instagram-slider-bg-color: #8a8a8a;
   --instagram-slide-width: 250px;
   --instagram-animation-duration: 300s;
-  --instagram-overlay-color: rgba(0, 0, 0, 0.3);
+  --instagram-overlay-color: rgba(0, 0, 0, 0.45);
   --instagram-fade-transform: translateY(30px);
   --instagram-fade-duration: 0.6s;
 
@@ -148,9 +148,10 @@
   --instagram-slider-height-tablet: 350px;
   --instagram-slide-width-tablet: 300px;
   --instagram-animation-duration-tablet: 140s;
+  --instagram-haedaer-padding-tablet: 16px 24px;
 
   /* Instagram Gallery - Desktop (1024px+) */
-  --instagram-header-padding-desktop: 16px 20px;
+  --instagram-header-padding-desktop: 16px 24px;
   --instagram-title-font-size-desktop: 24px;
   --instagram-handle-font-size-desktop: 16px;
   --instagram-slider-height-desktop: 500px;

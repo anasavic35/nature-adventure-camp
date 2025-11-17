@@ -150,6 +150,10 @@
     padding: var(--tours-grid-padding-tablet);
     gap: 20px;
   }
+
+  .tours-view-all-text-front {
+    font-size: 16px;
+  }
 }
 
 /* Large tablets (900px - 1199px) - veći tableti i mali laptopi */
@@ -174,7 +178,7 @@
 /* Desktop (1200px+) */
 @media (min-width: 1200px) {
   .tours-header {
-    padding: 0 var(--padding-tablet);
+    padding: 0;
   }
 
   .tours-title {
@@ -192,5 +196,22 @@
   .tours-view-all svg {
     width: 20px;
     height: 20px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .tours-grid {
+    padding: 0;
+  }
+
+  .tours-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .tours-header {
+    padding: 0;
   }
 }

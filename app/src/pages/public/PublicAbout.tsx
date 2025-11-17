@@ -16,6 +16,8 @@ const PublicAbout = () => {
       <HeroSection
         titleKey="aboutHeroTitle"
         descriptionKey="aboutHeroDescription"
+        imageSrc="/hero-image-camp.webp"
+        imageAlt="Nature Adventure Camp - Pogled na kamp"
       />
 
       {/* Our Camp - intro text and visuals */}

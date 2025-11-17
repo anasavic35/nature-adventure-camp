@@ -193,7 +193,9 @@ const AdventuresSection: React.FC = () => {
       aria-label="Explore Adventures"
     >
       <div className="adventures-container">
-        <h2 className="adventures-title">{t("browsePlaces")}</h2>
+        <div className="adventures-title-wrapper">
+          <h2 className="adventures-title">{t("browsePlaces")}</h2>
+        </div>
 
         <div ref={cardsContainerRef} className="adventures-cards">
           {adventures.map((adventure, index) => (
