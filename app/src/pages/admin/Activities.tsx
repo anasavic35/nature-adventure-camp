@@ -16,10 +16,6 @@ import {
   FormControlLabel,
   FormGroup,
 } from "@mui/material";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { sr } from "date-fns/locale";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { supabase } from "../../lib/supabaseClient";
@@ -203,7 +199,6 @@ function Activities() {
     name: "",
     description: "",
     price: "",
-    date: null as Date | null,
     location: "",
     image_url: "",
     selectedTags: [] as string[],
@@ -216,7 +211,6 @@ function Activities() {
     name: "",
     description: "",
     price: "",
-    date: null as Date | null,
     location: "",
     image_url: "",
     selectedTags: [] as string[],
@@ -257,7 +251,7 @@ function Activities() {
           )
         `
         )
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: true });
 
       if (error) {
         console.error("Error fetching activities:", error);
@@ -352,7 +346,6 @@ function Activities() {
       name: activity.name_sr || activity.name || "",
       description: activity.description_sr || activity.description || "",
       price: activity.price?.toString() || "",
-      date: activity.date ? new Date(activity.date) : null,
       location: activity.location_sr || activity.location || "",
       image_url: activity.image_url || "",
       selectedTags: activity.tags?.map((tag) => tag.id) || [],
@@ -368,7 +361,6 @@ function Activities() {
       name: "",
       description: "",
       price: "",
-      date: null,
       location: "",
       image_url: "",
       selectedTags: [],
@@ -429,11 +421,8 @@ function Activities() {
       // Add price if provided
       if (editFormData.price) {
         updateData.price = parseFloat(editFormData.price);
-      }
-
-      // Add date if provided
-      if (editFormData.date) {
-        updateData.date = editFormData.date.toISOString().split("T")[0];
+      } else {
+        updateData.price = null;
       }
 
       console.log("💾 Update data:", updateData);
@@ -496,7 +485,7 @@ function Activities() {
 
       // Convert to WebP format with size optimization
       console.log(`Original file size: ${formatFileSize(file.size)}`);
-      const webpFile = await convertToWebPOptimized(file, 500);
+      const webpFile = await convertToWebPOptimized(file, 1000);
       console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
 
       const compressionRatio = calculateCompressionRatio(
@@ -551,7 +540,6 @@ function Activities() {
       name: "",
       description: "",
       price: "",
-      date: null,
       location: "",
       image_url: "",
       selectedTags: [],
@@ -566,7 +554,6 @@ function Activities() {
       name: "",
       description: "",
       price: "",
-      date: null,
       location: "",
       image_url: "",
       selectedTags: [],
@@ -615,10 +602,7 @@ function Activities() {
         description_bs: descriptionTranslations.bs,
         description_de: descriptionTranslations.de,
         description_en: descriptionTranslations.en,
-        price: parseFloat(addFormData.price),
-        date: addFormData.date
-          ? addFormData.date.toISOString().split("T")[0]
-          : null,
+        price: addFormData.price ? parseFloat(addFormData.price) : null,
         location_sr: addFormData.location,
         location_bs: locationTranslations.bs,
         location_de: locationTranslations.de,
@@ -679,7 +663,7 @@ function Activities() {
 
       // Convert to WebP format with size optimization
       console.log(`Original file size: ${formatFileSize(file.size)}`);
-      const webpFile = await convertToWebPOptimized(file, 500);
+      const webpFile = await convertToWebPOptimized(file, 1000);
       console.log(`WebP file size: ${formatFileSize(webpFile.size)}`);
 
       const compressionRatio = calculateCompressionRatio(
@@ -1233,36 +1217,6 @@ function Activities() {
               }}
             />
 
-            {/* Date Field */}
-            <LocalizationProvider
-              dateAdapter={AdapterDateFns}
-              adapterLocale={sr}
-            >
-              <DatePicker
-                label="Datum aktivnosti"
-                value={editFormData.date}
-                onChange={(newValue) =>
-                  setEditFormData((prev) => ({
-                    ...prev,
-                    date: newValue,
-                  }))
-                }
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    sx: {
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "12px !important",
-                      },
-                      "& .MuiOutlinedInput-notchedOutline": {
-                        borderRadius: "12px !important",
-                      },
-                    },
-                  },
-                }}
-              />
-            </LocalizationProvider>
-
             {/* Location Field */}
             <TextField
               label="Lokacija"
@@ -1565,36 +1519,6 @@ function Activities() {
                 },
               }}
             />
-
-            {/* Date Field */}
-            <LocalizationProvider
-              dateAdapter={AdapterDateFns}
-              adapterLocale={sr}
-            >
-              <DatePicker
-                label="Datum aktivnosti (opciono)"
-                value={addFormData.date}
-                onChange={(newValue) =>
-                  setAddFormData((prev) => ({
-                    ...prev,
-                    date: newValue,
-                  }))
-                }
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    sx: {
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "12px !important",
-                      },
-                      "& .MuiOutlinedInput-notchedOutline": {
-                        borderRadius: "12px !important",
-                      },
-                    },
-                  },
-                }}
-              />
-            </LocalizationProvider>
 
             {/* Location Field */}
             <TextField

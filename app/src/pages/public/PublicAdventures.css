@@ -568,7 +568,7 @@
 
   .adventures-content {
     max-width: 1200px;
-    padding: 160px 0;
+    padding: 120px 24px 60px 24px;
   }
 
   .adventures-list {
@@ -607,5 +607,12 @@
     left: 16px;
     right: 16px;
     gap: 8px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .adventures-content {
+    padding: 120px 0 60px 0;
   }
 }

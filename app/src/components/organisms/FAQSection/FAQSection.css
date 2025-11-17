@@ -69,3 +69,14 @@
     /* margin: 0 120px; */
   }
 }
+
+@media (min-width: 1440px) {
+  .faq-section {
+    padding: 48px 0;
+  }
+
+  .faq-container {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+  }
+}
