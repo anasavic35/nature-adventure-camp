@@ -166,59 +166,43 @@ const InstagramGallery: React.FC = () => {
 
   useEffect(() => {
     const fetchImages = async () => {
+      const manualFallback: InstagramImage[] = [
+        {
+          name: "ig1.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp",
+        },
+        {
+          name: "ig2.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp",
+        },
+        {
+          name: "ig3.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp",
+        },
+        {
+          name: "img4.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img4.webp",
+        },
+        {
+          name: "img6.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img6.webp",
+        },
+        {
+          name: "img7.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img7.webp",
+        },
+        {
+          name: "img8.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img8.webp",
+        },
+        {
+          name: "img9.webp",
+          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img9.webp",
+        },
+      ];
+
       try {
         setLoading(true);
-
-        // Try direct URL approach first
-        const directUrls = [
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp`,
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp`,
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp`,
-        ];
-
-        // Test direct URLs
-        const validImages: InstagramImage[] = [];
-        for (let i = 0; i < directUrls.length; i++) {
-          try {
-            const response = await fetch(directUrls[i], { method: "HEAD" });
-
-            if (response.ok) {
-              validImages.push({
-                name: `ig${i + 1}.webp`,
-                url: directUrls[i],
-              });
-            }
-          } catch (err) {
-            // URL not accessible, skip it
-          }
-        }
-
-        if (validImages.length > 0) {
-          setImages(validImages);
-          setLoading(false);
-          return;
-        } else {
-          // Use placeholder images immediately
-          const placeholderImages = [
-            {
-              name: "placeholder1.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig1.webp",
-            },
-            {
-              name: "placeholder2.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig2.webp",
-            },
-            {
-              name: "placeholder3.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig3.webp",
-            },
-          ];
-          setImages(placeholderImages);
-          setLoading(false);
-          return;
-        }
-
-        // If direct URLs don't work, try listing files
         const { data, error } = await supabase.storage
           .from("instagram_gallery")
           .list("", {
@@ -231,65 +215,45 @@ const InstagramGallery: React.FC = () => {
           throw error;
         }
 
-        if (data && data!.length > 0) {
-          // Filter only image files
-          const imageFiles = data!.filter((file) =>
+        const imageFiles =
+          data?.filter((file) =>
             file.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/)
-          );
+          ) ?? [];
 
-          if (imageFiles.length > 0) {
-            const imageUrls = await Promise.all(
-              imageFiles.map(async (file) => {
-                const { data: urlData } = supabase.storage
-                  .from("instagram_gallery")
-                  .getPublicUrl(file.name);
-                return {
-                  name: file.name,
-                  url: urlData.publicUrl,
-                };
-              })
-            );
-            setImages(imageUrls);
-          } else {
-            // Try with common image names
-            await tryCommonImageNames();
-          }
-        } else {
-          // Fallback to placeholder images for testing
-          const placeholderImages = [
-            {
-              name: "placeholder1.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+1",
-            },
-            {
-              name: "placeholder2.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+2",
-            },
-            {
-              name: "placeholder3.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+3",
-            },
-          ];
-          setImages(placeholderImages);
-        }
+        imageFiles.sort((a, b) => {
+          const aDate = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const bDate = b.created_at ? new Date(b.created_at).getTime() : 0;
+          return bDate - aDate;
+        });
+
+        const fetchedImages = await Promise.all(
+          imageFiles.map(async (file) => {
+            const { data: urlData } = supabase.storage
+              .from("instagram_gallery")
+              .getPublicUrl(file.name);
+
+            if (!urlData?.publicUrl) {
+              return null;
+            }
+
+            return {
+              name: file.name,
+              url: urlData.publicUrl,
+            } as InstagramImage;
+          })
+        );
+
+        const validFetchedImages = fetchedImages.filter(
+          (img): img is InstagramImage => img !== null
+        );
+
+        const combined =
+          validFetchedImages.length > 0 ? validFetchedImages : manualFallback;
+
+        setImages(combined);
       } catch (err) {
         console.error("Error fetching images:", err);
-        // Use placeholder images if there's an error (e.g., bucket doesn't exist)
-        const placeholderImages = [
-          {
-            name: "placeholder1.webp",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+1",
-          },
-          {
-            name: "placeholder2.webp",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+2",
-          },
-          {
-            name: "placeholder3.webp",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+3",
-          },
-        ];
-        setImages(placeholderImages);
+        setImages(manualFallback);
       } finally {
         setLoading(false);
       }

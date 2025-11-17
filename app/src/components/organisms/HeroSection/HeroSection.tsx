@@ -8,11 +8,15 @@ import "./HeroSection.css";
 interface HeroSectionProps {
   titleKey?: string;
   descriptionKey?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   titleKey = "heroTitle",
   descriptionKey = "heroDescription",
+  imageSrc = "/hero-image.webp",
+  imageAlt = "Nature Adventure Camp - Planinske avanture i rafting na Tari",
 }) => {
   const { t } = useLanguage();
 
@@ -46,8 +50,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="hero-section">
         {/* Hero Image - za LCP */}
         <img
-          src="/hero-image.webp"
-          alt="Nature Adventure Camp - Planinske avanture i rafting na Tari"
+          src={imageSrc}
+          alt={imageAlt}
           className="hero-image"
           width={840}
           height={560}

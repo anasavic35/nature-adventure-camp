@@ -62,13 +62,21 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .faq-section {
-    padding: 64px var(--padding-tablet);
-    margin: 0 120px;
+    padding: 48px var(--padding-tablet);
+    /* padding: 64px var(--padding-tablet); */
+    /* margin: 0 120px; */
+  }
+}
+
+@media (min-width: 1440px) {
+  .faq-section {
+    padding: 48px 0;
   }
 
-  .faq-title {
-    font-size: 28px;
+  .faq-container {
+    max-width: 1200px;
+    margin: 0 auto 40px;
   }
 }

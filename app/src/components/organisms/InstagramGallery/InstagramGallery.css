@@ -62,7 +62,7 @@
 
 .instagram-gallery__slider {
   background-color: var(--instagram-slider-bg-color);
-  height: var(--instagram-slider-height);
+  height: calc(var(--instagram-slider-height) * 1.15);
   overflow: hidden;
   position: relative;
   display: flex;
@@ -93,13 +93,14 @@
 
 .instagram-gallery__slide {
   flex: 0 0 auto;
-  width: var(--instagram-slide-width);
+  width: calc(var(--instagram-slide-width) * 1.4);
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   position: relative;
+  overflow: hidden;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
@@ -140,22 +141,25 @@
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 /* Tablet (768px+) */
 @media (min-width: 768px) {
   .instagram-gallery__slider {
-    height: var(--instagram-slider-height-tablet);
+    height: calc(var(--instagram-slider-height-tablet) * 1.28);
   }
 
   .instagram-gallery__slide {
-    width: var(--instagram-slide-width-tablet);
+    width: calc(var(--instagram-slide-width-tablet) * 1.32);
   }
 
   .instagram-gallery__track {
     animation: scroll var(--instagram-animation-duration-tablet) linear infinite;
+  }
+  .instagram-gallery__header {
+    padding: 24px;
   }
 }
 
@@ -182,16 +186,37 @@
   }
 
   .instagram-gallery__slider {
-    height: var(--instagram-slider-height-desktop);
+    height: calc(var(--instagram-slider-height-desktop) * 1.25);
   }
 
   .instagram-gallery__slide {
-    width: var(--instagram-slide-width-desktop);
+    width: calc(var(--instagram-slide-width-desktop) * 1.32);
   }
 
   .instagram-gallery__track {
     animation: scroll var(--instagram-animation-duration-desktop) linear
       infinite;
+  }
+}
+
+@media (min-width: 1200px) {
+  .instagram-gallery__title {
+    font-size: 48px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .instagram-gallery__header {
+    padding: 16px 0;
+  }
+
+  .instagram-gallery__title {
+    font-size: 48px;
+  }
+
+  .instagram-gallery__handle {
+    font-size: 22px;
   }
 }
 

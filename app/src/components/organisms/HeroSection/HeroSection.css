@@ -215,7 +215,7 @@
 }
 
 /* Tablet adjustments */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .hero-title {
     font-size: 52px; /* Increased from 48px */
     font-weight: 700;
@@ -231,7 +231,7 @@
 }
 
 /* Desktop adjustments */
-@media (min-width: 1024px) {
+@media (min-width: 1220px) {
   .hero-title {
     font-size: 64px;
     font-weight: 700;

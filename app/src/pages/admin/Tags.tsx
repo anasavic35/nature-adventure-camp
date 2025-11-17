@@ -22,6 +22,10 @@ import { translateText } from "../../lib/geminiTranslation";
 interface Tag {
   id: string;
   name: string;
+  name_sr?: string | null;
+  name_bs?: string | null;
+  name_de?: string | null;
+  name_en?: string | null;
 }
 
 function Tags() {
@@ -148,6 +152,7 @@ function Tags() {
         : { sr: "", bs: "", de: "", en: "" };
 
       const updateData = {
+        name: editFormData.name,
         name_sr: editFormData.name,
         name_bs: nameTranslations.bs,
         name_de: nameTranslations.de,
@@ -209,6 +214,7 @@ function Tags() {
         : { sr: "", bs: "", de: "", en: "" };
 
       const insertData = {
+        name: addFormData.name,
         name_sr: addFormData.name,
         name_bs: nameTranslations.bs,
         name_de: nameTranslations.de,

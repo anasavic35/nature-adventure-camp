@@ -136,49 +136,53 @@ export async function convertToWebPOptimized(
 ): Promise<File> {
   const targetSizeBytes = targetSizeKB * 1024;
 
+  // If the original file already meets the size requirement, keep it as-is
+  if (file.size <= targetSizeBytes) {
+    return file;
+  }
+
   try {
-    // Create image bitmap from file
     const imageBitmap = await createImageBitmap(file);
 
-    // Calculate optimal dimensions (max 800px width, maintain aspect ratio)
-    const maxWidth = 800;
-    const maxHeight = 600;
+    // Allow larger max dimensions to preserve details
+    const maxWidth = 1600;
+    const maxHeight = 1200;
 
-    let { width, height } = imageBitmap;
+    let currentWidth = imageBitmap.width;
+    let currentHeight = imageBitmap.height;
 
-    // Resize if too large
-    if (width > maxWidth || height > maxHeight) {
-      const aspectRatio = width / height;
-      if (width > height) {
-        width = Math.min(width, maxWidth);
-        height = width / aspectRatio;
+    // Resize if too large while maintaining aspect ratio
+    if (currentWidth > maxWidth || currentHeight > maxHeight) {
+      const aspectRatio = currentWidth / currentHeight;
+      if (currentWidth > currentHeight) {
+        currentWidth = maxWidth;
+        currentHeight = Math.round(maxWidth / aspectRatio);
       } else {
-        height = Math.min(height, maxHeight);
-        width = height * aspectRatio;
+        currentHeight = maxHeight;
+        currentWidth = Math.round(maxHeight * aspectRatio);
       }
     }
 
-    // Create canvas with calculated dimensions
     const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = currentWidth;
+    canvas.height = currentHeight;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       throw new Error("Could not get canvas context");
     }
 
-    // Draw resized image
-    ctx.drawImage(imageBitmap, 0, 0, width, height);
+    ctx.drawImage(imageBitmap, 0, 0, currentWidth, currentHeight);
 
-    // Start with low quality and reduce aggressively
-    let quality = 0.5;
-    let webpFile: File;
-    let attempts = 0;
-    const maxAttempts = 20;
+    let quality = 0.85;
+    const minQuality = 0.5;
+    const qualityStep = 0.05;
+    const resizeFactor = 0.9;
+    const maxAttempts = 15;
 
-    do {
-      // Convert to WebP blob with current quality
+    let webpFile: File | null = null;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
           (blob) => {
@@ -193,144 +197,54 @@ export async function convertToWebPOptimized(
         );
       });
 
-      // Create File from blob
       const webpFileName = file.name.replace(/\.[^.]+$/, ".webp");
       webpFile = new File([blob], webpFileName, {
         type: "image/webp",
         lastModified: file.lastModified,
       });
 
-      console.log(
-        `Attempt ${attempts + 1}: Quality ${quality.toFixed(
+      console.debug(
+        `Attempt ${attempt + 1}: quality=${quality.toFixed(
           2
-        )}, Size: ${formatFileSize(webpFile.size)}`
+        )}, dimensions=${currentWidth}x${currentHeight}, size=${formatFileSize(
+          webpFile.size
+        )}`
       );
 
-      // If file is small enough, we're done
       if (webpFile.size <= targetSizeBytes) {
         break;
       }
 
-      // Reduce quality more aggressively
-      quality -= 0.03;
-      attempts++;
-
-      // If still too large after many attempts, try even smaller dimensions
-      if (attempts > 8 && webpFile.size > targetSizeBytes * 2) {
-        console.log("File still too large, reducing dimensions further...");
-        width = Math.floor(width * 0.8);
-        height = Math.floor(height * 0.8);
-        canvas.width = width;
-        canvas.height = height;
-        ctx.drawImage(imageBitmap, 0, 0, width, height);
-        quality = 0.6; // Reset quality after resize
+      if (quality > minQuality + 0.01) {
+        quality = Math.max(minQuality, quality - qualityStep);
+        continue;
       }
 
-      // Don't go below 0.1 quality
-      if (quality < 0.1) {
-        quality = 0.1;
-        const finalBlob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                reject(new Error("Failed to convert to WebP"));
-              }
-            },
-            "image/webp",
-            quality
-          );
-        });
+      const nextWidth = Math.round(currentWidth * resizeFactor);
+      const nextHeight = Math.round(currentHeight * resizeFactor);
 
-        webpFile = new File([finalBlob], webpFileName, {
-          type: "image/webp",
-          lastModified: file.lastModified,
-        });
+      // Stop if further resizing would produce overly small images
+      if (nextWidth < 600 || nextHeight < 450) {
         break;
       }
-    } while (
-      webpFile.size > targetSizeBytes &&
-      quality > 0.1 &&
-      attempts < maxAttempts
-    );
 
-    // If still too large, try one more aggressive resize
-    if (webpFile.size > targetSizeBytes) {
-      console.log("Final attempt: aggressive resize to 600x400 max");
-      width = Math.min(width, 600);
-      height = Math.min(height, 400);
-      canvas.width = width;
-      canvas.height = height;
-      ctx.drawImage(imageBitmap, 0, 0, width, height);
-
-      const finalBlob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              resolve(blob);
-            } else {
-              reject(new Error("Failed to convert to WebP"));
-            }
-          },
-          "image/webp",
-          0.2 // Very low quality for final attempt
-        );
-      });
-
-      const webpFileName = file.name.replace(/\.[^.]+$/, ".webp");
-      webpFile = new File([finalBlob], webpFileName, {
-        type: "image/webp",
-        lastModified: file.lastModified,
-      });
-
-      // If still too large, try extreme optimization
-      if (webpFile.size > targetSizeBytes) {
-        console.log("Extreme optimization: 400x300 max with quality 0.1");
-        width = Math.min(width, 400);
-        height = Math.min(height, 300);
-        canvas.width = width;
-        canvas.height = height;
-        ctx.drawImage(imageBitmap, 0, 0, width, height);
-
-        const extremeBlob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                reject(new Error("Failed to convert to WebP"));
-              }
-            },
-            "image/webp",
-            0.1 // Extreme low quality
-          );
-        });
-
-        webpFile = new File([extremeBlob], webpFileName, {
-          type: "image/webp",
-          lastModified: file.lastModified,
-        });
-      }
+      currentWidth = nextWidth;
+      currentHeight = nextHeight;
+      canvas.width = currentWidth;
+      canvas.height = currentHeight;
+      ctx.drawImage(imageBitmap, 0, 0, currentWidth, currentHeight);
     }
 
-    console.log(
-      `Optimized to ${formatFileSize(
-        webpFile.size
-      )} (target: ${targetSizeKB}KB)`
-    );
-    console.log(
-      `Original dimensions: ${imageBitmap.width}x${imageBitmap.height}`
-    );
-    console.log(`Optimized dimensions: ${width}x${height}`);
-    console.log(
-      `Target achieved: ${webpFile.size <= targetSizeBytes ? "YES" : "NO"}`
-    );
+    if (!webpFile) {
+      // Fallback to a standard conversion with decent quality
+      return convertToWebP(file, 0.85);
+    }
 
-    return webpFile;
+    return webpFile.size <= targetSizeBytes
+      ? webpFile
+      : convertToWebP(file, 0.85);
   } catch (error) {
     console.error("Error in convertToWebPOptimized:", error);
-    // Fallback to original convertToWebP if optimization fails
-    return convertToWebP(file, 0.8);
+    return convertToWebP(file, 0.85);
   }
 }

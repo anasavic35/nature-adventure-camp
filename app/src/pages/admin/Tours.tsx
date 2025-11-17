@@ -185,6 +185,18 @@ function Tours() {
     }
 
     try {
+      // 1) Remove tag relations to satisfy FK constraints
+      const { error: tagsError } = await supabase
+        .from("tour_tags")
+        .delete()
+        .eq("tour_id", tourToDelete.id);
+
+      if (tagsError) {
+        console.error("Error deleting tour tag relations:", tagsError);
+        // Continue to attempt deleting tour to surface original error if any
+      }
+
+      // 2) Delete the tour itself
       const { error } = await supabase
         .from("tours")
         .delete()

@@ -183,7 +183,7 @@
 /* Desktop (1200px+) */
 @media (min-width: 1200px) {
   .activities-header {
-    padding: 0 var(--padding-tablet);
+    padding: 0;
   }
 
   .activities-title {
@@ -194,12 +194,23 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
-    padding: var(--activities-grid-padding-tablet);
+    padding: 0;
     overflow-x: visible;
   }
 
   .activities-view-all svg {
     width: 20px;
     height: 20px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .activities-grid {
+    padding: 0;
+  }
+
+  .activities-header {
+    padding: 0;
   }
 }

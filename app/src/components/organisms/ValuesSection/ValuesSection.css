@@ -91,10 +91,6 @@
     padding: 64px var(--padding-tablet);
   }
 
-  .values-title {
-    font-size: 28px;
-  }
-
   .values-content {
     padding: 0 32px;
   }
