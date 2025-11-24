@@ -1,10 +1,11 @@
 /* OurCampSection styles */
 .ourcamp-section {
-  background: var(--color-background);
+  background: transparent;
   padding: 0 16px;
   margin-bottom: 56px;
 
   .ourcamp-title {
+    /* font-size: 48px; */
     font-size: 28px;
     margin-bottom: 8px;
     text-align: center;
@@ -34,7 +35,18 @@
 
     .ourcamp-text {
       font-size: 20px;
+      text-align: center;
     }
+  }
+
+  .ourcamp-carousel {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-radius: 24px;
+    scroll-padding-left: clamp(16px, 4vw, 40px);
+    scroll-padding-right: clamp(16px, 4vw, 40px);
   }
 }
 
@@ -42,6 +54,14 @@
 @media (min-width: 1440px) {
   .ourcamp-section {
     padding: 0;
+
+    .ourcamp-title {
+      font-size: 48px;
+    }
+  }
+
+  .ourcamp-text {
+    font-size: 24px;
   }
 }
 
@@ -51,26 +71,89 @@
 }
 
 /* === AUTO-SWIPE CAROUSEL === */
+.ourcamp-carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
 .ourcamp-carousel {
   position: relative;
-  overflow: hidden;
-  border-radius: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 0;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  margin-left: -24px;
+  margin-right: -24px;
+  padding-left: 24px;
+  padding-right: 24px;
+  scroll-padding-left: 0;
+  scroll-padding-right: 0;
+  box-sizing: border-box;
+}
+
+.ourcamp-carousel:active {
+  cursor: grabbing;
+}
+
+.ourcamp-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.ourcamp-carousel-nav {
+  display: none;
+}
+
+.ourcamp-carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f0f2;
+  color: #184a43;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  isolation: isolate;
+}
+
+.ourcamp-carousel-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ourcamp-carousel-btn:active {
+  transform: translateY(0);
+  opacity: 0.85;
 }
 
 .ourcamp-track {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   width: max-content;
   padding: 0;
-  margin-left: -8px; /* prevent rounded corner clipping on first slide */
-  animation: autoSwipe 40s linear infinite;
+  animation: none;
 }
 
 .ourcamp-slide {
-  flex: 0 0 72%;
-  height: 220px;
-  border-radius: 16px;
+  flex: 0 0 clamp(220px, 82vw, 320px);
+  width: clamp(220px, 82vw, 320px);
+  min-width: clamp(220px, 82vw, 320px);
+  height: clamp(240px, 60vw, 320px);
+  border-radius: 20px;
   overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.ourcamp-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  pointer-events: none;
 }
 
 .ourcamp-slide img {
@@ -80,25 +163,74 @@
   display: block;
 }
 
-@keyframes autoSwipe {
-  0% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+.ourcamp-gallery {
+  display: none;
+}
+
+.ourcamp-gallery-card {
+  display: none;
+}
+
+.ourcamp-gallery-card img {
+  display: none;
 }
 
 @media (min-width: 768px) {
-  .ourcamp-slide {
-    flex-basis: 38%;
-    height: 280px;
-  }
   .ourcamp-track {
-    gap: 20px;
-    margin-left: -10px;
+    gap: 16px;
+  }
+  .ourcamp-slide {
+    flex: 0 0 clamp(260px, 50vw, 420px);
+    width: clamp(260px, 50vw, 420px);
+    min-width: clamp(260px, 50vw, 420px);
+    height: clamp(320px, 52vw, 460px);
+    scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ourcamp-carousel-nav {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ourcamp-carousel-wrapper {
+    display: none;
+  }
+
+  .ourcamp-gallery {
+    display: grid;
+    width: 100%;
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ourcamp-gallery-card {
+    display: block;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 320px;
+    position: relative;
+  }
+
+  .ourcamp-gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-overlay);
+    pointer-events: none;
+  }
+
+  .ourcamp-gallery-card:nth-child(3) {
+    grid-column: 1 / -1;
+    min-height: 360px;
+  }
+
+  .ourcamp-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 }

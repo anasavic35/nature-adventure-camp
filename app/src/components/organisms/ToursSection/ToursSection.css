@@ -175,10 +175,17 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .tours-view-all-text-front,
+  .tours-view-all-text-back {
+    font-size: 20px;
+  }
+}
+
 /* Desktop (1200px+) */
 @media (min-width: 1200px) {
   .tours-header {
-    padding: 0;
+    padding: 0 var(--padding-tablet);
   }
 
   .tours-title {
@@ -196,22 +203,5 @@
   .tours-view-all svg {
     width: 20px;
     height: 20px;
-  }
-}
-
-/* Large Desktop (1440px+) */
-@media (min-width: 1440px) {
-  .tours-grid {
-    padding: 0;
-  }
-
-  .tours-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .tours-header {
-    padding: 0;
   }
 }
