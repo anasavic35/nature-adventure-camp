@@ -179,3 +179,22 @@
     font-size: 16px;
   }
 }
+
+@media (min-width: 1440px) {
+  .value-card {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 240px;
+    padding: 28px 32px;
+    gap: 16px;
+  }
+
+  .value-card-title {
+    font-size: 24px;
+  }
+
+  .value-card-description {
+    font-size: 18px;
+    line-height: 150%;
+  }
+}

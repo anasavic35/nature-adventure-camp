@@ -1,7 +1,37 @@
-import React from "react";
+import React, { useRef } from "react";
+import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import "./OurCampSection.css";
 
+const galleryImages = [
+  {
+    src: "/camp1.webp",
+    alt: "Nature Adventure Camp scenery 1",
+  },
+  {
+    src: "/camp2.webp",
+    alt: "Nature Adventure Camp scenery 2",
+  },
+  {
+    src: "/camp3.webp",
+    alt: "Nature Adventure Camp scenery 3",
+  },
+];
+
 const OurCampSection: React.FC = () => {
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = (direction: "left" | "right") => {
+    const container = carouselRef.current;
+    if (!container) return;
+
+    const slideWidth =
+      container.querySelector<HTMLElement>(".ourcamp-slide")?.offsetWidth ??
+      container.clientWidth;
+
+    const offset = direction === "left" ? -slideWidth : slideWidth;
+    container.scrollBy({ left: offset, behavior: "smooth" });
+  };
+
   return (
     <section
       className="ourcamp-section"
@@ -18,22 +48,44 @@ const OurCampSection: React.FC = () => {
           želja za avanturom.
         </p>
 
-        {/* <div className="ourcamp-carousel">
-          <div className="ourcamp-track">
-            <div className="ourcamp-slide">
-              <img src="/hero-image.webp" alt="Nature Adventure Camp" />
-            </div>
-            <div className="ourcamp-slide">
-              <img src="/hero-image.webp" alt="Nature Adventure Camp" />
-            </div>
-            <div className="ourcamp-slide">
-              <img src="/hero-image.webp" alt="Nature Adventure Camp" />
-            </div>
-            <div className="ourcamp-slide">
-              <img src="/hero-image.webp" alt="Nature Adventure Camp" />
+        <div className="ourcamp-carousel-wrapper">
+          <div className="ourcamp-carousel" ref={carouselRef}>
+            <div className="ourcamp-track">
+              {galleryImages.map((image, index) => (
+                <div className="ourcamp-slide" key={`slide-${index}`}>
+                  <img src={image.src} alt={image.alt} />
+                </div>
+              ))}
             </div>
           </div>
-        </div> */}
+
+          <div className="ourcamp-carousel-nav" aria-hidden="true">
+            <button
+              type="button"
+              className="ourcamp-carousel-btn"
+              aria-label="Prethodna fotografija"
+              onClick={() => handleScroll("left")}
+            >
+              <ArrowLeft size={22} weight="bold" />
+            </button>
+            <button
+              type="button"
+              className="ourcamp-carousel-btn"
+              aria-label="Sledeća fotografija"
+              onClick={() => handleScroll("right")}
+            >
+              <ArrowRight size={22} weight="bold" />
+            </button>
+          </div>
+        </div>
+
+        <div className="ourcamp-gallery">
+          {galleryImages.map((image, index) => (
+            <div className="ourcamp-gallery-card" key={`desktop-${index}`}>
+              <img src={image.src} alt={image.alt} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
