@@ -42,6 +42,7 @@
   width: 100%;
   -webkit-overflow-scrolling: touch;
   cursor: grab;
+  touch-action: pan-x;
 }
 
 /* Disable animations for users who prefer reduced motion */
@@ -93,5 +94,29 @@
 
   .values-content {
     padding: 0 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .values-section {
+    padding: 80px var(--padding-desktop, 110px);
+  }
+  .values-title {
+    font-size: 48px;
+  }
+
+  .values-content {
+    padding: 0;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .values-content:active {
+    cursor: grabbing;
   }
 }

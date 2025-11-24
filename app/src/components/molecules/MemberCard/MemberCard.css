@@ -1,0 +1,229 @@
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  width: 100%;
+  border: none;
+  background: var(--color-card-background);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member-card__text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100%;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.member-card__text--hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.member-card__text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.member-card__name {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 140%;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.member-card__description {
+  text-align: left;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+  font-size: 16px;
+  line-height: 160%;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.member-card__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.4s ease, transform 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.member-card__media--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.member-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.member-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-overlay);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.member-card__image-overlay--visible {
+  opacity: 1;
+}
+
+.member-card__arrow-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+
+  .member-card__arrow-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--color-accent);
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: -24px;
+    top: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.2) 65%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.member-card--active {
+  background: transparent;
+
+  .member-card__arrow-icon {
+    transform: rotate(45deg);
+  }
+
+  .member-card__arrow-container::before {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .member-card {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0;
+    max-height: 420px;
+    border-radius: 20px;
+    background: transparent;
+    width: 100%;
+  }
+
+  .member-card__text {
+    flex: 0 0 350px;
+    padding: 20px 26px;
+    gap: 16px;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    background: var(--color-card-background);
+    border-radius: 20px 0 0 20px;
+  }
+
+  .member-card__text-content {
+    gap: 16px;
+  }
+
+  .member-card__name {
+    font-size: 32px;
+    line-height: 160%;
+    font-weight: 400;
+  }
+
+  .member-card__description {
+    font-size: 18px;
+    line-height: 160%;
+    font-family: var(--font-family-primary);
+  }
+
+  .member-card__media {
+    position: relative;
+    flex: 1.4;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+    border-radius: 0 20px 20px 0;
+    overflow: hidden;
+  }
+
+  .member-card__image-overlay {
+    display: none;
+  }
+
+  .member-card__arrow-container {
+    display: none;
+  }
+
+  .member-card--active {
+    background: transparent;
+  }
+}
+
+@media (min-width: 1024px) {
+  .member-card__text {
+    flex: 0 0 420px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .member-card {
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .member-card__text {
+    flex: 0 0 600px;
+    padding: 20px 28px;
+  }
+
+  .member-card__media {
+    flex: 1;
+  }
+}

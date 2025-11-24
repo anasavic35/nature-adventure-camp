@@ -180,6 +180,13 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .activities-view-all-text-front,
+  .activities-view-all-text-back {
+    font-size: 20px;
+  }
+}
+
 /* Desktop (1200px+) */
 @media (min-width: 1200px) {
   .activities-header {
