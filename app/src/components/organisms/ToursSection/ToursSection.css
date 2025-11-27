@@ -185,7 +185,7 @@
 /* Desktop (1200px+) */
 @media (min-width: 1200px) {
   .tours-header {
-    padding: 0 var(--padding-tablet);
+    padding: 0 0;
   }
 
   .tours-title {
