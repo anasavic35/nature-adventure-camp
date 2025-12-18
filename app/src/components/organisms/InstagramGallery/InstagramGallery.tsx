@@ -105,59 +105,6 @@ const InstagramGallery: React.FC = () => {
     }
   };
 
-  const tryCommonImageNames = async () => {
-    const commonNames = [
-      "ig1.jpg",
-      "ig2.jpg",
-      "ig3.jpg",
-      "image1.jpg",
-      "image2.jpg",
-      "image3.jpg",
-      "photo1.jpg",
-      "photo2.jpg",
-      "photo3.jpg",
-    ];
-    const foundImages: InstagramImage[] = [];
-
-    for (const name of commonNames) {
-      try {
-        const { url } = await apiClient.getFileUrl("instagram_gallery", name);
-        // Test if the image actually exists by trying to load it
-        const img = new Image();
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = url;
-        });
-        foundImages.push({ name, url });
-        if (foundImages.length >= 3) break;
-      } catch (err) {
-        // Error checking image, skip it
-      }
-    }
-
-    // If no images found, use placeholders
-    if (foundImages.length === 0) {
-      const placeholderImages = [
-        {
-          name: "placeholder1.jpg",
-          url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+1",
-        },
-        {
-          name: "placeholder2.jpg",
-          url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+2",
-        },
-        {
-          name: "placeholder3.jpg",
-          url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+3",
-        },
-      ];
-      setImages(placeholderImages);
-    } else {
-      setImages(foundImages);
-    }
-  };
-
   useEffect(() => {
     const fetchImages = async () => {
       const manualFallback: InstagramImage[] = [
@@ -225,61 +172,6 @@ const InstagramGallery: React.FC = () => {
         if (validImages.length > 0) {
           setImages(validImages);
           setLoading(false);
-          return;
-        } else {
-          // Use placeholder images immediately
-          const placeholderImages = [
-            {
-              name: "placeholder1.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig1.webp",
-            },
-            {
-              name: "placeholder2.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig2.webp",
-            },
-            {
-              name: "placeholder3.webp",
-              url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=ig3.webp",
-            },
-          ];
-          setImages(placeholderImages);
-          setLoading(false);
-          return;
-        }
-
-        // If direct URLs don't work, try listing files via API
-        try {
-          const data = await apiClient.listFiles("instagram_gallery", "", 100, 0);
-
-          if (data && data.length > 0) {
-            // Filter only image files
-            const imageFiles = data.filter((file: any) =>
-              file.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/)
-            );
-
-            if (imageFiles.length > 0) {
-              const imageUrls = await Promise.all(
-                imageFiles.map(async (file: any) => {
-                  const { url } = await apiClient.getFileUrl("instagram_gallery", file.name);
-                  return {
-                    name: file.name,
-                    url: url,
-                  };
-                })
-              );
-              setImages(imageUrls);
-            } else {
-              // Try with common image names
-              await tryCommonImageNames();
-            }
-          } else {
-            // Try with common image names
-            await tryCommonImageNames();
-          }
-        } catch (listError) {
-          console.error("Error listing files:", listError);
-          // Try with common image names as fallback
-          await tryCommonImageNames();
         }
       } catch (err) {
         console.error("Error fetching images:", err);
