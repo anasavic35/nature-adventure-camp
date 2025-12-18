@@ -18,11 +18,13 @@ A modern web platform for discovering and booking outdoor activities such as hik
 
 ## 🧰 Tech Stack
 
-- React (Create React App + TypeScript)
-- Supabase (database & storage)
-- Netlify (hosting & CI/CD)
-- CSS Modules / Custom design system
-- Figma for UI/UX design
+- **Frontend**: React (Create React App + TypeScript)
+- **Backend**: Node.js + Express.js
+- **Database**: Supabase (PostgreSQL)
+- **Storage**: Supabase Storage
+- **Hosting**: Netlify (frontend) / Server hosting (backend)
+- **UI**: CSS Modules / Custom design system
+- **Design**: Figma for UI/UX design
 
 ---
 
@@ -30,38 +32,74 @@ A modern web platform for discovering and booking outdoor activities such as hik
 
 If you want to run the project locally, follow these steps:
 
+### Backend Setup
+
 ```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/anasavic35/nature-adventure-camp.git
-cd nature-adventure-camp
+# 1️⃣ Navigate to server directory
+cd server
 
 # 2️⃣ Install dependencies
 npm install
 
-# 3️⃣ Create your .env file
-# In the project root, create a file named .env and add your environment variables:
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-# Optional APIs
-VITE_GEMINI_API_KEY=your_gemini_key
-# (You can find your Supabase credentials in your Supabase Dashboard → Project Settings → API.)
+# 3️⃣ Create .env file
+# Copy .env.example to .env and fill in your Supabase credentials:
+cp .env.example .env
+
+# Edit .env and add:
+# SUPABASE_URL=https://your-project.supabase.co
+# SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+# PORT=5000
+
+# 4️⃣ Start the backend server
+npm run dev
+# Server will run at http://localhost:5000
+```
+
+### Frontend Setup
+
+```bash
+# 1️⃣ Navigate to app directory (in a new terminal)
+cd app
+
+# 2️⃣ Install dependencies
+npm install
+
+# 3️⃣ Create .env file
+# Copy .env.example to .env:
+cp .env.example .env
+
+# Edit .env and add:
+# REACT_APP_API_URL=http://localhost:5000/api
 
 # 4️⃣ Start the development server
 npm start
-# The app will run at http://localhost:3000 by default.
-
-# 🏗️ Build for Production
-# To create an optimized build for deployment:
-npm run build
-
-# To run tests (optional):
-npm test
-
-# 🧩 Environment & Deployment
-# Main branch → Production site (Netlify auto-deploy)
-# Develop branch → Preview site (for testing new features)
-
-# Branch deploy links:
-# Production: https://natureadventurecamp.netlify.app/
-# Develop: https://develop--natureadventurecamp.netlify.app/
+# App will run at http://localhost:3000
 ```
+
+### 🏗️ Build for Production
+
+**Backend:**
+```bash
+cd server
+NODE_ENV=production npm start
+```
+
+**Frontend:**
+```bash
+cd app
+npm run build
+# The backend server will serve the built files in production mode
+```
+
+### 📚 Migration Guide
+
+For detailed information about the backend migration and API endpoints, see [BACKEND_MIGRATION.md](./BACKEND_MIGRATION.md).
+
+### 🧩 Environment & Deployment
+
+- **Main branch** → Production site
+- **Develop branch** → Preview site (for testing new features)
+
+**Note**: The application now requires a backend server. See BACKEND_MIGRATION.md for deployment options.
+**Develop link:**  
+👉 Develop: https://develop--natureadventurecamp.netlify.app/

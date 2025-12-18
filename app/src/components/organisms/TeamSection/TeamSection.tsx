@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
+import { apiClient } from "../../../lib/apiClient";
 import "./TeamSection.css";
 import MemberCard from "../../molecules/MemberCard/MemberCard";
 
@@ -22,15 +22,7 @@ const TeamSection: React.FC = () => {
     const fetchTeamMembers = async () => {
       try {
         setLoading(true);
-        const { data, error } = await supabase
-          .from("team")
-          .select("*")
-          .order("created_at", { ascending: true });
-
-        if (error) {
-          throw error;
-        }
-
+        const data = await apiClient.getTeam();
         setTeamMembers(data || []);
       } catch (err) {
         console.error("Error fetching team members:", err);

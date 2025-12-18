@@ -1,6 +1,16 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { User, Session } from "@supabase/supabase-js";
-import { supabase } from "../lib/supabaseClient";
+import { apiClient } from "../lib/apiClient";
+
+interface User {
+  id: string;
+  email?: string;
+  [key: string]: any;
+}
+
+interface Session {
+  access_token: string;
+  [key: string]: any;
+}
 
 interface AuthContextType {
   user: User | null;
@@ -33,73 +43,52 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     let isMounted = true;
 
     // Get initial session
-    supabase.auth.getSession().then(({ data: { session }, error }) => {
-      if (!isMounted) return;
+    apiClient.getSession()
+      .then(({ session, user }) => {
+        if (!isMounted) return;
 
-      if (error) {
+        setSession(session);
+        setUser(user ?? null);
+        if (session?.access_token) {
+          apiClient.setAuthToken(session.access_token);
+        }
+        setLoading(false);
+      })
+      .catch((error) => {
+        if (!isMounted) return;
         console.error("Error getting session:", error);
-      }
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
-
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!isMounted) return;
-
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
+        setSession(null);
+        setUser(null);
+        setLoading(false);
+      });
 
     return () => {
       isMounted = false;
-      subscription.unsubscribe();
     };
   }, []);
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    return { error };
+    try {
+      const { user, session } = await apiClient.signIn(email, password);
+      setUser(user);
+      setSession(session);
+      if (session?.access_token) {
+        apiClient.setAuthToken(session.access_token);
+      }
+      return { error: null };
+    } catch (error: any) {
+      console.error("Sign in error:", error);
+      return { error: error.message || "Sign in failed" };
+    }
   };
 
   const signOut = async () => {
     try {
-      // Check if there's an active session first
-      const {
-        data: { session },
-        error: sessionError,
-      } = await supabase.auth.getSession();
-
-      if (sessionError) {
-        console.error("Error getting session before logout:", sessionError);
-      }
-
-      if (!session) {
-        // Even if no session, clear the local state
-        setSession(null);
-        setUser(null);
-        return;
-      }
-
-      const { error } = await supabase.auth.signOut();
-
-      if (error) {
-        console.error("Supabase signOut error:", error);
-        // Even if logout fails on server, clear local state
-        setSession(null);
-        setUser(null);
-        return;
-      }
+      await apiClient.signOut();
     } catch (error) {
-      console.error("SignOut error in AuthContext:", error);
-      // Even if there's an error, clear local state
+      console.error("SignOut error:", error);
+    } finally {
+      // Always clear local state
       setSession(null);
       setUser(null);
     }

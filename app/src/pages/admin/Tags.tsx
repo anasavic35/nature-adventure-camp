@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 
@@ -69,18 +69,10 @@ function Tags() {
 
   const fetchTags = async () => {
     try {
-      const { data, error } = await supabase
-        .from("tags")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching tags:", error);
-      } else {
-        setTags(data || []);
-      }
+      const data = await apiClient.getTags();
+      setTags(data || []);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching tags:", error);
     } finally {
       setLoading(false);
     }
@@ -97,16 +89,8 @@ function Tags() {
     }
 
     try {
-      const { error } = await supabase
-        .from("tags")
-        .delete()
-        .eq("id", tagToDelete.id);
-
-      if (error) {
-        console.error("Error deleting tag:", error);
-      } else {
-        setTags(tags.filter((tag) => tag.id !== tagToDelete.id));
-      }
+      await apiClient.deleteTag(tagToDelete.id);
+      setTags(tags.filter((tag) => tag.id !== tagToDelete.id));
     } catch (error) {
       console.error("Error:", error);
     } finally {
@@ -161,23 +145,14 @@ function Tags() {
 
       console.log("💾 Update data:", updateData);
 
-      const { error } = await supabase
-        .from("tags")
-        .update(updateData)
-        .eq("id", tagToEdit.id);
-
-      if (error) {
-        console.error("Error updating tag:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-      } else {
-        // Update local state
-        setTags(
-          tags.map((tag) =>
-            tag.id === tagToEdit.id ? { ...tag, ...updateData } : tag
-          )
-        );
-        handleEditCancel();
-      }
+      await apiClient.updateTag(tagToEdit.id, updateData);
+      // Update local state
+      setTags(
+        tags.map((tag) =>
+          tag.id === tagToEdit.id ? { ...tag, ...updateData } : tag
+        )
+      );
+      handleEditCancel();
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
@@ -223,21 +198,12 @@ function Tags() {
 
       console.log("💾 Insert data:", insertData);
 
-      const { data, error } = await supabase
-        .from("tags")
-        .insert([insertData])
-        .select();
-
-      if (error) {
-        console.error("Error adding tag:", error);
-        setAddError("Greška pri dodavanju oznake. Pokušajte ponovo.");
-      } else {
-        // Add to local state
-        if (data && data[0]) {
-          setTags([data[0], ...tags]);
-        }
-        handleAddCancel();
+      const data = await apiClient.createTag(insertData);
+      // Add to local state
+      if (data) {
+        setTags([data, ...tags]);
       }
+      handleAddCancel();
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri dodavanju oznake. Pokušajte ponovo.");

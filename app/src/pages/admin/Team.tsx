@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 import {
@@ -78,24 +78,10 @@ function Team() {
 
   const fetchTeamMembers = async () => {
     try {
-      const { data, error } = await supabase
-        .from("team")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching team members:", error);
-        console.error(
-          "Error details:",
-          error.message,
-          error.details,
-          error.hint
-        );
-      } else {
-        setTeamMembers(data || []);
-      }
+      const data = await apiClient.getTeam();
+      setTeamMembers(data || []);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching team members:", error);
     } finally {
       setLoading(false);
     }
@@ -112,18 +98,10 @@ function Team() {
     }
 
     try {
-      const { error } = await supabase
-        .from("team")
-        .delete()
-        .eq("id", memberToDelete.id);
-
-      if (error) {
-        console.error("Error deleting team member:", error);
-      } else {
-        setTeamMembers(
-          teamMembers.filter((member) => member.id !== memberToDelete.id)
-        );
-      }
+      await apiClient.deleteTeamMember(memberToDelete.id);
+      setTeamMembers(
+        teamMembers.filter((member) => member.id !== memberToDelete.id)
+      );
     } catch (error) {
       console.error("Error:", error);
     } finally {
@@ -183,25 +161,16 @@ function Team() {
 
       console.log("💾 Update data:", updateData);
 
-      const { error } = await supabase
-        .from("team")
-        .update(updateData)
-        .eq("id", memberToEdit.id);
-
-      if (error) {
-        console.error("Error updating team member:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-      } else {
-        // Update local state
-        setTeamMembers(
-          teamMembers.map((member) =>
-            member.id === memberToEdit.id
-              ? { ...member, ...updateData }
-              : member
-          )
-        );
-        handleEditCancel();
-      }
+      await apiClient.updateTeamMember(memberToEdit.id, updateData);
+      // Update local state
+      setTeamMembers(
+        teamMembers.map((member) =>
+          member.id === memberToEdit.id
+            ? { ...member, ...updateData }
+            : member
+        )
+      );
+      handleEditCancel();
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
@@ -258,32 +227,16 @@ function Team() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("team_images")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("team_images")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "team_images", fileName);
 
       // Update form data with the public URL
       setAddFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
@@ -314,21 +267,12 @@ function Team() {
 
       console.log("💾 Insert data:", insertData);
 
-      const { data, error } = await supabase
-        .from("team")
-        .insert([insertData])
-        .select();
-
-      if (error) {
-        console.error("Error adding team member:", error);
-        setAddError("Greška pri dodavanju člana tima. Pokušajte ponovo.");
-      } else {
-        // Add to local state
-        if (data && data[0]) {
-          setTeamMembers([data[0], ...teamMembers]);
-        }
-        handleAddCancel();
+      const data = await apiClient.createTeamMember(insertData);
+      // Add to local state
+      if (data) {
+        setTeamMembers([data, ...teamMembers]);
       }
+      handleAddCancel();
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri dodavanju člana tima. Pokušajte ponovo.");
@@ -365,32 +309,16 @@ function Team() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("team_images")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("team_images")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "team_images", fileName);
 
       // Update form data with the public URL
       setEditFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri upload-u slike. Pokušajte ponovo.");

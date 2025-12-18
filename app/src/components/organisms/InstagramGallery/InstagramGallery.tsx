@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
+import { apiClient } from "../../../lib/apiClient";
 import "./InstagramGallery.css";
 
 interface InstagramImage {
@@ -105,65 +105,6 @@ const InstagramGallery: React.FC = () => {
     }
   };
 
-  const tryCommonImageNames = async () => {
-    const commonNames = [
-      "ig1.jpg",
-      "ig2.jpg",
-      "ig3.jpg",
-      "image1.jpg",
-      "image2.jpg",
-      "image3.jpg",
-      "photo1.jpg",
-      "photo2.jpg",
-      "photo3.jpg",
-    ];
-    const foundImages: InstagramImage[] = [];
-
-    for (const name of commonNames) {
-      try {
-        const { data: urlData } = supabase.storage
-          .from("instagram_gallery")
-          .getPublicUrl(name);
-
-        // Test if the image actually exists by trying to load it
-        const img = new Image();
-        img.onload = () => {
-          foundImages.push({ name, url: urlData.publicUrl });
-          if (foundImages.length >= 3) {
-            setImages(foundImages);
-          }
-        };
-        img.onerror = () => {
-          // Image not found, skip it
-        };
-        img.src = urlData.publicUrl;
-      } catch (err) {
-        // Error checking image, skip it
-      }
-    }
-
-    // If no images found, use placeholders
-    setTimeout(() => {
-      if (foundImages.length === 0) {
-        const placeholderImages = [
-          {
-            name: "placeholder1.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+1",
-          },
-          {
-            name: "placeholder2.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+2",
-          },
-          {
-            name: "placeholder3.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+3",
-          },
-        ];
-        setImages(placeholderImages);
-      }
-    }, 2000);
-  };
-
   useEffect(() => {
     const fetchImages = async () => {
       const manualFallback: InstagramImage[] = [
@@ -203,54 +144,35 @@ const InstagramGallery: React.FC = () => {
 
       try {
         setLoading(true);
-        const { data, error } = await supabase.storage
-          .from("instagram_gallery")
-          .list("", {
-            limit: 100,
-            offset: 0,
-          });
 
-        if (error) {
-          console.error("Supabase error:", error);
-          throw error;
+        // Try direct URL approach first
+        const directUrls = [
+          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp`,
+          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp`,
+          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp`,
+        ];
+
+        // Test direct URLs
+        const validImages: InstagramImage[] = [];
+        for (let i = 0; i < directUrls.length; i++) {
+          try {
+            const response = await fetch(directUrls[i], { method: "HEAD" });
+
+            if (response.ok) {
+              validImages.push({
+                name: `ig${i + 1}.webp`,
+                url: directUrls[i],
+              });
+            }
+          } catch (err) {
+            // URL not accessible, skip it
+          }
         }
 
-        const imageFiles =
-          data?.filter((file) =>
-            file.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/)
-          ) ?? [];
-
-        imageFiles.sort((a, b) => {
-          const aDate = a.created_at ? new Date(a.created_at).getTime() : 0;
-          const bDate = b.created_at ? new Date(b.created_at).getTime() : 0;
-          return bDate - aDate;
-        });
-
-        const fetchedImages = await Promise.all(
-          imageFiles.map(async (file) => {
-            const { data: urlData } = supabase.storage
-              .from("instagram_gallery")
-              .getPublicUrl(file.name);
-
-            if (!urlData?.publicUrl) {
-              return null;
-            }
-
-            return {
-              name: file.name,
-              url: urlData.publicUrl,
-            } as InstagramImage;
-          })
-        );
-
-        const validFetchedImages = fetchedImages.filter(
-          (img): img is InstagramImage => img !== null
-        );
-
-        const combined =
-          validFetchedImages.length > 0 ? validFetchedImages : manualFallback;
-
-        setImages(combined);
+        if (validImages.length > 0) {
+          setImages(validImages);
+          setLoading(false);
+        }
       } catch (err) {
         console.error("Error fetching images:", err);
         setImages(manualFallback);

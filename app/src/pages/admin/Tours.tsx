@@ -22,7 +22,7 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { sr } from "date-fns/locale";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 import {
@@ -119,39 +119,11 @@ function Tours() {
 
   const fetchTours = async () => {
     try {
-      const { data, error } = await supabase
-        .from("tours")
-        .select(
-          `
-          *,
-          tour_tags(
-            tags(
-              id,
-              name
-            )
-          )
-        `
-        )
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching tours:", error);
-        console.error(
-          "Error details:",
-          error.message,
-          error.details,
-          error.hint
-        );
-      } else {
-        // Transform the data to extract tags from the nested structure
-        const transformedTours = (data || []).map((tour: any) => ({
-          ...tour,
-          tags: tour.tour_tags?.map((tt: any) => tt.tags).filter(Boolean) || [],
-        }));
-        setTours(transformedTours);
-      }
+      const data = await apiClient.getTours();
+      // Data is already transformed by the API
+      setTours(data);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching tours:", error);
     } finally {
       setLoading(false);
     }
@@ -159,18 +131,10 @@ function Tours() {
 
   const fetchTags = async () => {
     try {
-      const { data, error } = await supabase
-        .from("tags")
-        .select("*")
-        .order("name", { ascending: true });
-
-      if (error) {
-        console.error("Error fetching tags:", error);
-      } else {
-        setAvailableTags(data || []);
-      }
+      const data = await apiClient.getTags();
+      setAvailableTags(data || []);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching tags:", error);
     }
   };
 
@@ -185,30 +149,10 @@ function Tours() {
     }
 
     try {
-      // 1) Remove tag relations to satisfy FK constraints
-      const { error: tagsError } = await supabase
-        .from("tour_tags")
-        .delete()
-        .eq("tour_id", tourToDelete.id);
-
-      if (tagsError) {
-        console.error("Error deleting tour tag relations:", tagsError);
-        // Continue to attempt deleting tour to surface original error if any
-      }
-
-      // 2) Delete the tour itself
-      const { error } = await supabase
-        .from("tours")
-        .delete()
-        .eq("id", tourToDelete.id);
-
-      if (error) {
-        console.error("Error deleting tour:", error);
-      } else {
-        setTours(tours.filter((tour) => tour.id !== tourToDelete.id));
-      }
+      await apiClient.deleteTour(tourToDelete.id);
+      setTours(tours.filter((tour) => tour.id !== tourToDelete.id));
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error deleting tour:", error);
     } finally {
       setDeleteDialogOpen(false);
       setTourToDelete(null);
@@ -317,36 +261,13 @@ function Tours() {
 
       console.log("💾 Update data:", updateData);
 
-      const { error } = await supabase
-        .from("tours")
-        .update(updateData)
-        .eq("id", tourToEdit.id);
+      // Include tags in the update data - API handles tour_tags automatically
+      const updateDataWithTags = {
+        ...updateData,
+        tags: editFormData.selectedTags,
+      };
 
-      if (error) {
-        console.error("Error updating tour:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-        return;
-      }
-
-      // Update tour_tags relations
-      // First, delete existing tags
-      await supabase.from("tour_tags").delete().eq("tour_id", tourToEdit.id);
-
-      // Then, insert new tags
-      if (editFormData.selectedTags.length > 0) {
-        const tourTagsData = editFormData.selectedTags.map((tagId) => ({
-          tour_id: tourToEdit.id,
-          tag_id: tagId,
-        }));
-
-        const { error: tagsError } = await supabase
-          .from("tour_tags")
-          .insert(tourTagsData);
-
-        if (tagsError) {
-          console.error("Error updating tour tags:", tagsError);
-        }
-      }
+      await apiClient.updateTour(tourToEdit.id, updateDataWithTags);
 
       // Refresh tours to get updated tags
       await fetchTours();
@@ -387,32 +308,16 @@ function Tours() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("tours")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("tours")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "tours", fileName);
 
       // Update form data with the public URL
       setEditFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
@@ -514,33 +419,13 @@ function Tours() {
 
       console.log("💾 Insert data:", insertData);
 
-      const { data, error } = await supabase
-        .from("tours")
-        .insert([insertData])
-        .select();
+      // Include tags in the insert data - API handles tour_tags automatically
+      const insertDataWithTags = {
+        ...insertData,
+        tags: addFormData.selectedTags,
+      };
 
-      if (error) {
-        console.error("Error adding tour:", error);
-        setAddError("Greška pri dodavanju ture. Pokušajte ponovo.");
-        return;
-      }
-
-      // Add tour_tags relations
-      if (data && data.length > 0 && addFormData.selectedTags.length > 0) {
-        const newTourId = data[0].id;
-        const tourTagsData = addFormData.selectedTags.map((tagId) => ({
-          tour_id: newTourId,
-          tag_id: tagId,
-        }));
-
-        const { error: tagsError } = await supabase
-          .from("tour_tags")
-          .insert(tourTagsData);
-
-        if (tagsError) {
-          console.error("Error adding tour tags:", tagsError);
-        }
-      }
+      await apiClient.createTour(insertDataWithTags);
 
       // Refresh tours to get updated tags
       await fetchTours();
@@ -581,32 +466,16 @@ function Tours() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("tours")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("tours")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "tours", fileName);
 
       // Update form data with the public URL
       setAddFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri upload-u slike. Pokušajte ponovo.");

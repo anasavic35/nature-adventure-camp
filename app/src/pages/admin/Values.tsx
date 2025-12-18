@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import {
   convertToWebPOptimized,
@@ -77,16 +77,8 @@ function Values() {
 
   const fetchValues = async () => {
     try {
-      const { data, error } = await supabase
-        .from("values")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching values:", error);
-      } else {
-        setValues(data || []);
-      }
+      const data = await apiClient.getValues();
+      setValues(data || []);
     } catch (error) {
       console.error("Catch error in fetchValues:", error);
     } finally {
@@ -105,20 +97,11 @@ function Values() {
     }
 
     try {
-      const { error } = await supabase
-        .from("values")
-        .delete()
-        .eq("id", valueToDelete.id)
-        .select();
-
-      if (error) {
-        console.error("Error deleting value:", error);
-      } else {
-        const newValues = values.filter(
-          (value) => value.id !== valueToDelete.id
-        );
-        setValues(newValues);
-      }
+      await apiClient.deleteValue(valueToDelete.id);
+      const newValues = values.filter(
+        (value) => value.id !== valueToDelete.id
+      );
+      setValues(newValues);
     } catch (error) {
       console.error("Catch error:", error);
     } finally {
@@ -167,23 +150,14 @@ function Values() {
         icon: editFormData.icon || null,
       };
 
-      const { error } = await supabase
-        .from("values")
-        .update(updateData)
-        .eq("id", valueToEdit.id);
-
-      if (error) {
-        console.error("Error updating value:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-      } else {
-        // Update local state
-        setValues(
-          values.map((value) =>
-            value.id === valueToEdit.id ? { ...value, ...updateData } : value
-          )
-        );
-        handleEditCancel();
-      }
+      await apiClient.updateValue(valueToEdit.id, updateData);
+      // Update local state
+      setValues(
+        values.map((value) =>
+          value.id === valueToEdit.id ? { ...value, ...updateData } : value
+        )
+      );
+      handleEditCancel();
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
@@ -240,32 +214,16 @@ function Values() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("values_images")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("values_images")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "values_images", fileName);
 
       // Update form data with the public URL
       setAddFormData((prev) => ({
         ...prev,
-        icon: urlData.publicUrl,
+        icon: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
@@ -285,21 +243,12 @@ function Values() {
         icon: addFormData.icon || null,
       };
 
-      const { data, error } = await supabase
-        .from("values")
-        .insert([insertData])
-        .select();
-
-      if (error) {
-        console.error("Error adding value:", error);
-        setAddError("Greška pri dodavanju vrednosti. Pokušajte ponovo.");
-      } else {
-        // Add to local state
-        if (data && data[0]) {
-          setValues([data[0], ...values]);
-        }
-        handleAddCancel();
+      const data = await apiClient.createValue(insertData);
+      // Add to local state
+      if (data) {
+        setValues([data, ...values]);
       }
+      handleAddCancel();
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri dodavanju vrednosti. Pokušajte ponovo.");
@@ -336,32 +285,16 @@ function Values() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("values_images")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("values_images")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "values_images", fileName);
 
       // Update form data with the public URL
       setEditFormData((prev) => ({
         ...prev,
-        icon: urlData.publicUrl,
+        icon: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
@@ -370,19 +303,18 @@ function Values() {
     }
   };
 
-  // Test function to check Supabase connection
-  const testSupabaseConnection = async () => {
+  // Test function to check API connection
+  const testApiConnection = async () => {
     try {
-      const { error } = await supabase
-        .from("values")
-        .select("count", { count: "exact", head: true });
+      await apiClient.getValues();
+      console.log("API connection successful");
     } catch (error) {
       console.error("Connection test failed:", error);
     }
   };
 
   useEffect(() => {
-    testSupabaseConnection();
+    testApiConnection();
     fetchValues();
   }, []);
 
