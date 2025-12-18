@@ -48,11 +48,6 @@ function LanguageSelector({
       }
     };
 
-    const handleScroll = () => {
-      // Close popup when user scrolls
-      onClose();
-    };
-
     const handleResize = () => {
       // Close popup when window is resized
       onClose();
@@ -64,13 +59,11 @@ function LanguageSelector({
 
       document.addEventListener("mousedown", handleClickOutside);
       // Remove scroll listener that was causing issues
-      // document.addEventListener('scroll', handleScroll, true);
       window.addEventListener("resize", handleResize);
 
       return () => {
         // document.body.style.overflow = 'unset';
         document.removeEventListener("mousedown", handleClickOutside);
-        // document.removeEventListener('scroll', handleScroll, true);
         window.removeEventListener("resize", handleResize);
       };
     }

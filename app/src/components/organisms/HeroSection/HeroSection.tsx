@@ -21,11 +21,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   const { t } = useLanguage();
 
   return (
-    <section
-      className="hero-section-wrapper"
-      role="region"
-      aria-labelledby="hero-heading"
-    >
+    <section className="hero-section-wrapper" aria-labelledby="hero-heading">
       {/* Top Navigation Bar */}
       <div className="hero-top-bar">
         {/* Logo */}

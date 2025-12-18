@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   Calendar,
   MapPinSimple,
-  Tag,
+  Tag as TagIcon,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../../../contexts/LanguageContext";
 import Tags from "../../atoms/Tags/Tags";
@@ -250,7 +250,7 @@ const TourCard: React.FC<TourCardProps> = ({
           )}
           {tour.price && (
             <div className="tour-card__detail-item">
-              <Tag
+              <TagIcon
                 size={24}
                 weight="regular"
                 color="var(--color-card-detail-text)"

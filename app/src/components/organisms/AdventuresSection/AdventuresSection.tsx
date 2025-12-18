@@ -1,11 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import {
-  PersonSimpleHike,
-  Tree,
-  MapTrifold,
-  ArrowUpRight,
-} from "@phosphor-icons/react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import FootprintsIcon from "../../atoms/FootprintsIcon/FootprintsIcon";
 import MountainSunIcon from "../../atoms/MountainSunIcon/MountainSunIcon";
 import TentIcon from "../../atoms/TentIcon/TentIcon";
@@ -91,7 +86,7 @@ const AdventuresSection: React.FC = () => {
         setActiveIndex(targetIndex);
       }
     }
-  }, []);
+  }, [baseAdventures.length]);
 
   // Intersection Observer for fade-in effect
   useEffect(() => {
@@ -108,13 +103,15 @@ const AdventuresSection: React.FC = () => {
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    const currentElement = sectionRef.current;
+
+    if (currentElement) {
+      observer.observe(currentElement);
     }
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (currentElement) {
+        observer.unobserve(currentElement);
       }
     };
   }, []);

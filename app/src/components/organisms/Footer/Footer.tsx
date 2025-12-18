@@ -28,13 +28,15 @@ const Footer: React.FC<FooterProps> = ({ activeTab }) => {
       }
     );
 
-    if (footerRef.current) {
-      observer.observe(footerRef.current);
+    const currentElement = footerRef.current;
+
+    if (currentElement) {
+      observer.observe(currentElement);
     }
 
     return () => {
-      if (footerRef.current) {
-        observer.unobserve(footerRef.current);
+      if (currentElement) {
+        observer.unobserve(currentElement);
       }
     };
   }, []);
