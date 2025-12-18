@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 import {
@@ -238,35 +238,10 @@ function Activities() {
 
   const fetchActivities = async () => {
     try {
-      const { data, error } = await supabase
-        .from("activities")
-        .select(
-          `
-          *,
-          activity_tags(
-            tags(
-              id,
-              name
-            )
-          )
-        `
-        )
-        .order("created_at", { ascending: true });
-
-      if (error) {
-        console.error("Error fetching activities:", error);
-      } else {
-        // Transform the data to extract tags from the nested structure
-        const transformedActivities = (data || []).map((activity: any) => ({
-          ...activity,
-          tags:
-            activity.activity_tags?.map((at: any) => at.tags).filter(Boolean) ||
-            [],
-        }));
-        setActivities(transformedActivities);
-      }
+      const data = await apiClient.getActivities();
+      setActivities(data);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching activities:", error);
     } finally {
       setLoading(false);
     }
@@ -274,18 +249,10 @@ function Activities() {
 
   const fetchTags = async () => {
     try {
-      const { data, error } = await supabase
-        .from("tags")
-        .select("*")
-        .order("name", { ascending: true });
-
-      if (error) {
-        console.error("Error fetching tags:", error);
-      } else {
-        setAvailableTags(data || []);
-      }
+      const data = await apiClient.getTags();
+      setAvailableTags(data || []);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching tags:", error);
     }
   };
 
@@ -300,33 +267,10 @@ function Activities() {
     }
 
     try {
-      // 1) Delete dependent tag relations to avoid FK conflict
-      const { error: tagsDeleteError } = await supabase
-        .from("activity_tags")
-        .delete()
-        .eq("activity_id", activityToDelete.id);
-
-      if (tagsDeleteError) {
-        console.error(
-          "Error deleting activity tag relations:",
-          tagsDeleteError
-        );
-        // Even if this fails, try to proceed with activity delete to surface original error
-      }
-
-      // 2) Delete the activity itself
-      const { error: activityDeleteError } = await supabase
-        .from("activities")
-        .delete()
-        .eq("id", activityToDelete.id);
-
-      if (activityDeleteError) {
-        console.error("Error deleting activity:", activityDeleteError);
-      } else {
-        setActivities(
-          activities.filter((activity) => activity.id !== activityToDelete.id)
-        );
-      }
+      await apiClient.deleteActivity(activityToDelete.id);
+      setActivities(
+        activities.filter((activity) => activity.id !== activityToDelete.id)
+      );
     } catch (error) {
       console.error("Error:", error);
     } finally {
@@ -427,40 +371,13 @@ function Activities() {
 
       console.log("💾 Update data:", updateData);
 
-      const { error } = await supabase
-        .from("activities")
-        .update(updateData)
-        .eq("id", activityToEdit.id);
+      // Include tags in the update data - API handles activity_tags automatically
+      const updateDataWithTags = {
+        ...updateData,
+        tags: editFormData.selectedTags,
+      };
 
-      if (error) {
-        console.error("Error updating activity:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-        setEditLoading(false);
-        return;
-      }
-
-      // Update activity_tags relations
-      // First, delete existing tags
-      await supabase
-        .from("activity_tags")
-        .delete()
-        .eq("activity_id", activityToEdit.id);
-
-      // Then, insert new tags
-      if (editFormData.selectedTags.length > 0) {
-        const activityTagsData = editFormData.selectedTags.map((tagId) => ({
-          activity_id: activityToEdit.id,
-          tag_id: tagId,
-        }));
-
-        const { error: tagsError } = await supabase
-          .from("activity_tags")
-          .insert(activityTagsData);
-
-        if (tagsError) {
-          console.error("Error updating activity tags:", tagsError);
-        }
-      }
+      await apiClient.updateActivity(activityToEdit.id, updateDataWithTags);
 
       // Refresh activities to get updated tags
       await fetchActivities();
@@ -501,32 +418,16 @@ function Activities() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("activities")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("activities")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "activities", fileName);
 
       // Update form data with the public URL
       setEditFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri upload-u slike. Pokušajte ponovo.");
@@ -612,33 +513,14 @@ function Activities() {
 
       console.log("💾 Insert data:", insertData);
 
-      const { data, error } = await supabase
-        .from("activities")
-        .insert([insertData])
-        .select();
+      // Include tags in the insert data - API handles activity_tags automatically
+      const insertDataWithTags = {
+        ...insertData,
+        tags: addFormData.selectedTags,
+      };
 
-      if (error) {
-        console.error("Error adding activity:", error);
-        setAddError("Greška pri dodavanju aktivnosti. Pokušajte ponovo.");
-        return;
-      }
-
-      // Add activity_tags relations
-      if (data && data.length > 0 && addFormData.selectedTags.length > 0) {
-        const newActivityId = data[0].id;
-        const activityTagsData = addFormData.selectedTags.map((tagId) => ({
-          activity_id: newActivityId,
-          tag_id: tagId,
-        }));
-
-        const { error: tagsError } = await supabase
-          .from("activity_tags")
-          .insert(activityTagsData);
-
-        if (tagsError) {
-          console.error("Error adding activity tags:", tagsError);
-        }
-      }
+      console.log("💾 Insert data with tags:", insertDataWithTags);
+      await apiClient.createActivity(insertDataWithTags);
 
       // Refresh activities to get updated tags
       await fetchActivities();
@@ -679,32 +561,16 @@ function Activities() {
         .toString(36)
         .substring(7)}.webp`;
 
-      // Upload WebP file to Supabase Storage
-      const { error } = await supabase.storage
-        .from("activities")
-        .upload(fileName, webpFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (error) {
-        console.error("Error uploading image:", error);
-        setAddError("Greška pri upload-u slike. Pokušajte ponovo.");
-        return;
-      }
-
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("activities")
-        .getPublicUrl(fileName);
+      // Upload WebP file via API
+      const uploadResult = await apiClient.uploadFile(webpFile, "activities", fileName);
 
       // Update form data with the public URL
       setAddFormData((prev) => ({
         ...prev,
-        image_url: urlData.publicUrl,
+        image_url: uploadResult.url,
       }));
 
-      console.log("WebP image uploaded successfully:", urlData.publicUrl);
+      console.log("WebP image uploaded successfully:", uploadResult.url);
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri upload-u slike. Pokušajte ponovo.");

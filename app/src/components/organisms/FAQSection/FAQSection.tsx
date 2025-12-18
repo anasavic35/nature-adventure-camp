@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
+import { apiClient } from "../../../lib/apiClient";
 import Accordion from "../../molecules/Accordion/Accordion";
 import "./FAQSection.css";
 
@@ -35,15 +35,7 @@ const FAQSection: React.FC = () => {
     const fetchFAQ = async () => {
       try {
         setLoading(true);
-        const { data, error } = await supabase
-          .from("faq")
-          .select("*")
-          .order("id", { ascending: true });
-
-        if (error) {
-          throw error;
-        }
-
+        const data = await apiClient.getFAQs();
         setFaqItems(data || []);
       } catch (err) {
         console.error("Error fetching FAQ:", err);

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
+import { apiClient } from "../../../lib/apiClient";
 import TourCard from "../../molecules/TourCard/TourCard";
 import "./ToursSection.css";
 
@@ -45,38 +45,10 @@ const ToursSection: React.FC = () => {
       try {
         setLoading(true);
 
-        const { data, error } = await supabase
-          .from("tours")
-          .select(
-            `
-            *,
-            tour_tags(
-              tags(
-                id,
-                name,
-                name_sr,
-                name_bs,
-                name_de,
-                name_en
-              )
-            )
-          `
-          )
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          throw error;
-        }
+        const data = await apiClient.getTours();
 
         if (data && data.length > 0) {
-          // Transform the data to extract tags from the nested structure
-          const transformedTours = data.map((tour: any) => ({
-            ...tour,
-            tags:
-              tour.tour_tags?.map((tt: any) => tt.tags).filter(Boolean) || [],
-          }));
-
-          setTours(transformedTours);
+          setTours(data);
         } else {
           setTours([]);
         }

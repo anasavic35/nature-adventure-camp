@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
+import { apiClient } from "../../../lib/apiClient";
 import ValueCard from "../../molecules/ValueCard/ValueCard";
 import HeartValueIcon from "../../atoms/HeartValueIcon/HeartValueIcon";
 import UsersValueIcon from "../../atoms/UsersValueIcon/UsersValueIcon";
@@ -33,15 +33,7 @@ const ValuesSection: React.FC = () => {
     const fetchValues = async () => {
       try {
         setLoading(true);
-        const { data, error } = await supabase
-          .from("values")
-          .select("*")
-          .order("id", { ascending: true });
-
-        if (error) {
-          throw error;
-        }
-
+        const data = await apiClient.getValues();
         setValues(data || []);
       } catch (err) {
         console.error("Error fetching values:", err);

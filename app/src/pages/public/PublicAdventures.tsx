@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Compass, Calendar, MapPinSimple, Wallet } from "@phosphor-icons/react";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import Logo from "../../components/atoms/Logo/Logo";
 import LanguageToggle from "../../components/atoms/LanguageToggle/LanguageToggle";
 import Tags from "../../components/atoms/Tags/Tags";
@@ -86,65 +86,22 @@ const PublicAdventures = () => {
       try {
         setLoading(true);
 
-        // Fetch tours
-        const { data: toursData, error: toursError } = await supabase
-          .from("tours")
-          .select(
-            `
-            *,
-            tour_tags(
-              tags(
-                id,
-                name,
-                name_sr,
-                name_bs,
-                name_de,
-                name_en
-              )
-            )
-          `
-          )
-          .order("created_at", { ascending: true });
+        // Fetch tours and activities
+        const [toursData, activitiesData] = await Promise.all([
+          apiClient.getTours(),
+          apiClient.getActivities(),
+        ]);
 
-        if (toursError) throw toursError;
-
-        // Fetch activities (assuming there's an activities table)
-        const { data: activitiesData, error: activitiesError } = await supabase
-          .from("activities")
-          .select(
-            `
-            *,
-            activity_tags(
-              tags(
-                id,
-                name,
-                name_sr,
-                name_bs,
-                name_de,
-                name_en
-              )
-            )
-          `
-          )
-          .order("created_at", { ascending: true });
-
-        if (activitiesError) throw activitiesError;
-
-        // Transform tours data
+        // Transform tours data (API already handles tag transformation)
         const transformedTours = (toursData || []).map((tour: any) => ({
           ...tour,
-          tags: tour.tour_tags?.map((tt: any) => tt.tags).filter(Boolean) || [],
           type: "tour" as const,
         }));
 
-        // Transform activities data
+        // Transform activities data (API already handles tag transformation)
         const transformedActivities = (activitiesData || []).map(
           (activity: any) => ({
             ...activity,
-            tags:
-              activity.activity_tags
-                ?.map((at: any) => at.tags)
-                .filter(Boolean) || [],
             type: "activity" as const,
           })
         );

@@ -16,7 +16,7 @@ import {
 } from "@mui/material";
 import { Trash, PencilSimple, Plus, ArrowLeft, User } from "phosphor-react";
 import { useAuth } from "../../contexts/AuthContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import { useNavigate } from "react-router-dom";
 import { translateText } from "../../lib/geminiTranslation";
 
@@ -76,18 +76,10 @@ function FAQ() {
 
   const fetchFAQs = async () => {
     try {
-      const { data, error } = await supabase
-        .from("faq")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching FAQs:", error);
-      } else {
-        setFaqs(data || []);
-      }
+      const data = await apiClient.getFAQs();
+      setFaqs(data || []);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error fetching FAQs:", error);
     } finally {
       setLoading(false);
     }
@@ -104,16 +96,8 @@ function FAQ() {
     }
 
     try {
-      const { error } = await supabase
-        .from("faq")
-        .delete()
-        .eq("id", faqToDelete.id);
-
-      if (error) {
-        console.error("Error deleting FAQ:", error);
-      } else {
-        setFaqs(faqs.filter((faq) => faq.id !== faqToDelete.id));
-      }
+      await apiClient.deleteFAQ(faqToDelete.id);
+      setFaqs(faqs.filter((faq) => faq.id !== faqToDelete.id));
     } catch (error) {
       console.error("Error:", error);
     } finally {
@@ -176,22 +160,13 @@ function FAQ() {
 
       console.log("💾 Update data:", updateData);
 
-      const { error } = await supabase
-        .from("faq")
-        .update(updateData)
-        .eq("id", faqToEdit.id);
-
-      if (error) {
-        console.error("Error updating FAQ:", error);
-        setEditError("Greška pri čuvanju izmena. Pokušajte ponovo.");
-      } else {
-        setFaqs(
-          faqs.map((faq) =>
-            faq.id === faqToEdit.id ? { ...faq, ...updateData } : faq
-          )
-        );
-        handleEditCancel();
-      }
+      await apiClient.updateFAQ(faqToEdit.id, updateData);
+      setFaqs(
+        faqs.map((faq) =>
+          faq.id === faqToEdit.id ? { ...faq, ...updateData } : faq
+        )
+      );
+      handleEditCancel();
     } catch (error) {
       console.error("Error:", error);
       setEditError("Greška pri prevođenju ili čuvanju. Pokušajte ponovo.");
@@ -245,20 +220,11 @@ function FAQ() {
 
       console.log("💾 Insert data:", insertData);
 
-      const { data, error } = await supabase
-        .from("faq")
-        .insert([insertData])
-        .select();
-
-      if (error) {
-        console.error("Error adding FAQ:", error);
-        setAddError("Greška pri dodavanju pitanja. Pokušajte ponovo.");
-      } else {
-        if (data && data[0]) {
-          setFaqs([data[0], ...faqs]);
-        }
-        handleAddCancel();
+      const data = await apiClient.createFAQ(insertData);
+      if (data) {
+        setFaqs([data, ...faqs]);
       }
+      handleAddCancel();
     } catch (error) {
       console.error("Error:", error);
       setAddError("Greška pri prevođenju ili čuvanju. Pokušajte ponovo.");

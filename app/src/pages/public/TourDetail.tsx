@@ -17,7 +17,7 @@ import {
   ArrowLeft,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { supabase } from "../../lib/supabaseClient";
+import { apiClient } from "../../lib/apiClient";
 import Logo from "../../components/atoms/Logo/Logo";
 import LanguageToggle from "../../components/atoms/LanguageToggle/LanguageToggle";
 import Tags from "../../components/atoms/Tags/Tags";
@@ -25,7 +25,7 @@ import BookingModal from "../../components/organisms/BookingModal/BookingModal";
 import "./TourDetail.css";
 import "./PublicAdventures.css";
 
-interface Tag {
+interface TourTag {
   id: string;
   name?: string; // Old field for backward compatibility
   name_sr?: string;
@@ -47,7 +47,7 @@ interface Tour {
   description_de?: string;
   description_en?: string;
   image_url: string;
-  tags: Tag[];
+  tags: TourTag[];
   start_date?: string;
   end_date?: string;
   location?: string;
@@ -76,8 +76,8 @@ const TourDetail: React.FC<TourDetailProps> = ({ type }) => {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   // Get localized tag name
-  const getLocalizedTagName = (tag: Tag): string => {
-    const localizedField = `name_${currentLanguage}` as keyof Tag;
+  const getLocalizedTagName = (tag: TourTag): string => {
+    const localizedField = `name_${currentLanguage}` as keyof TourTag;
     const localizedValue = tag[localizedField] as string;
 
     // Fallback chain: current language → Serbian → Bosnian → old field → empty
@@ -132,49 +132,13 @@ const TourDetail: React.FC<TourDetailProps> = ({ type }) => {
         setLoading(true);
         setError(null);
 
-        // Determine table and relation names based on type
-        const tableName = type === "tour" ? "tours" : "activities";
-        const tagRelation = type === "tour" ? "tour_tags" : "activity_tags";
+        // Fetch data based on type
+        const data = type === "tour" 
+          ? await apiClient.getTour(itemId!)
+          : await apiClient.getActivity(itemId!);
 
-        const { data, error } = await supabase
-          .from(tableName)
-          .select(
-            `
-            *,
-            ${tagRelation}(
-              tags(
-                id,
-                name,
-                name_sr,
-                name_bs,
-                name_de,
-                name_en
-              )
-            )
-          `
-          )
-          .eq("id", itemId)
-          .single();
-
-        if (error) {
-          throw error;
-        }
-
-        if (data) {
-          // Transform the data to extract tags from the nested structure
-          const transformedData: Tour = {
-            ...data,
-            tags:
-              data[tagRelation]?.map((tt: any) => tt.tags).filter(Boolean) ||
-              [],
-          };
-
-          setTour(transformedData);
-        } else {
-          setError(
-            type === "tour" ? "Tura nije pronađena" : "Aktivnost nije pronađena"
-          );
-        }
+        // Data is already transformed by the API
+        setTour(data as Tour);
       } catch (err) {
         console.error(`Error fetching ${type}:`, err);
         setError(
