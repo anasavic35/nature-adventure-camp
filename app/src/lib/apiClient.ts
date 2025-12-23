@@ -10,7 +10,7 @@ const getApiBaseUrl = (): string => {
   // In production (Vercel), use relative URL - rewrites handle /api/* routes
   // This works because frontend and backend are on the same domain
   if (process.env.NODE_ENV === "production") {
-    return "/api";
+    return "https://nature-adventure-camp.vercel.app/api";
   }
 
   // Development: use localhost backend
