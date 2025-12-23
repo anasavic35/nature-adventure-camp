@@ -11,7 +11,7 @@ app.use(
   cors({
     origin:
       process.env.NODE_ENV === "production"
-        ? process.env.VERCEL_URL || "*"
+        ? process.env.VERCEL_URL || "https://nature-adventure-camp.vercel.app/"
         : [
             "http://localhost:3000",
             "http://localhost:3001",
