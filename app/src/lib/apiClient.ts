@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.FRONTEND_URL || "test test random url";
+const API_BASE_URL = process.env.VERCEL_URL || "localhost:5000/api";
 
 class ApiClient {
   private baseUrl: string;
