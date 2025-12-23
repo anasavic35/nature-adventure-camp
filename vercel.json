@@ -1,29 +1,16 @@
 {
-  "builds": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd app && npm install && cd ../server && npm install",
+  "buildCommand": "cd app && npm run build",
+  "outputDirectory": "app/build",
+  "rewrites": [
     {
-      "src": "app/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "build"
-      }
+      "source": "/api/(.*)",
+      "destination": "/server/server.js"
     },
     {
-      "src": "/server/server.js",
-      "use": "@vercel/node"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/server/server.js"
-    },
-    {
-      "src": "/(.*\\.(js|css|json|ico|png|jpg|jpeg|gif|svg|webp|woff|woff2|ttf|eot|map))",
-      "dest": "/app/build/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/app/build/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
