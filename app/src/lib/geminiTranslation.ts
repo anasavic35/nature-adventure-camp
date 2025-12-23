@@ -49,7 +49,6 @@ export async function translateText(text: string): Promise<TranslationResult> {
 
     // Retry logic for API overload
     let response;
-    let lastError;
 
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
@@ -94,14 +93,12 @@ Text: ${text}`,
             `⏳ API overloaded, waiting ${attempt * 2} seconds before retry...`
           );
           await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
-          lastError = new Error(`API overloaded (attempt ${attempt})`);
           continue;
         }
 
         // For other errors, don't retry
         break;
       } catch (error) {
-        lastError = error;
         if (attempt < 3) {
           console.log(
             `⏳ Network error, waiting ${attempt * 2} seconds before retry...`

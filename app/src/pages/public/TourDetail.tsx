@@ -133,9 +133,10 @@ const TourDetail: React.FC<TourDetailProps> = ({ type }) => {
         setError(null);
 
         // Fetch data based on type
-        const data = type === "tour" 
-          ? await apiClient.getTour(itemId!)
-          : await apiClient.getActivity(itemId!);
+        const data =
+          type === "tour"
+            ? await apiClient.getTour(itemId!)
+            : await apiClient.getActivity(itemId!);
 
         // Data is already transformed by the API
         setTour(data as Tour);
@@ -440,11 +441,7 @@ const TourDetail: React.FC<TourDetailProps> = ({ type }) => {
       </div>
 
       {/* Content */}
-      <section
-        className="tour-detail-content"
-        role="region"
-        aria-labelledby="tour-title"
-      >
+      <section className="tour-detail-content" aria-labelledby="tour-title">
         {/* Tags */}
         <div className="tour-detail-tags">
           {tour.tags.map((tag) => (

@@ -57,7 +57,6 @@ const ValueCard: React.FC<ValueCardProps> = ({
       onClick={onClick}
       role="listitem"
       tabIndex={0}
-      aria-expanded={isActive}
       aria-label={`${value.value}${
         isActive && value.description ? `: ${value.description}` : ""
       }`}

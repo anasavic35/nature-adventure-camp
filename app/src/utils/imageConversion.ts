@@ -183,6 +183,7 @@ export async function convertToWebPOptimized(
     let webpFile: File | null = null;
 
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      const currentQuality = quality;
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
           (blob) => {
@@ -193,7 +194,7 @@ export async function convertToWebPOptimized(
             }
           },
           "image/webp",
-          quality
+          currentQuality
         );
       });
 

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { apiClient } from "../../../lib/apiClient";
 import "./InstagramGallery.css";
 
 interface InstagramImage {
@@ -12,9 +11,7 @@ const InstagramGallery: React.FC = () => {
   const { t } = useLanguage();
   const [images, setImages] = useState<InstagramImage[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [animationPaused, setAnimationPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
 
@@ -77,9 +74,11 @@ const InstagramGallery: React.FC = () => {
       observer.observe(galleryRef.current);
     }
 
+    const currentElement = galleryRef.current;
+
     return () => {
-      if (galleryRef.current) {
-        observer.unobserve(galleryRef.current);
+      if (currentElement) {
+        observer.unobserve(currentElement);
       }
     };
   }, []);
@@ -204,7 +203,7 @@ const InstagramGallery: React.FC = () => {
     );
   }
 
-  if (error || images.length === 0) {
+  if (images.length === 0) {
     return (
       <section
         ref={galleryRef}

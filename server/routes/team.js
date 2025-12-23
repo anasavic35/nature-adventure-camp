@@ -7,14 +7,7 @@ router.get('/', async (req, res) => {
   try {
     const { data, error } = await supabase
       .from('team')
-      .select(`
-        *,
-        team_images(
-          id,
-          image_url,
-          created_at
-        )
-      `)
+      .select('*')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -32,32 +25,15 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const teamData = req.body;
-    const { images, ...teamFields } = teamData;
 
     const { data, error } = await supabase
       .from('team')
-      .insert([teamFields])
+      .insert([teamData])
       .select()
       .single();
 
     if (error) {
       return res.status(400).json({ error: error.message });
-    }
-
-    // Add images if provided
-    if (images && images.length > 0) {
-      const teamImages = images.map((imageUrl) => ({
-        team_id: data.id,
-        image_url: imageUrl,
-      }));
-
-      const { error: imagesError } = await supabase
-        .from('team_images')
-        .insert(teamImages);
-
-      if (imagesError) {
-        console.error('Error adding images:', imagesError);
-      }
     }
 
     res.json(data);
@@ -72,39 +48,16 @@ router.put('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const teamData = req.body;
-    const { images, ...teamFields } = teamData;
 
     const { data, error } = await supabase
       .from('team')
-      .update(teamFields)
+      .update(teamData)
       .eq('id', id)
       .select()
       .single();
 
     if (error) {
       return res.status(400).json({ error: error.message });
-    }
-
-    // Update images if provided
-    if (images !== undefined) {
-      // Delete existing images
-      await supabase.from('team_images').delete().eq('team_id', id);
-
-      // Add new images
-      if (images.length > 0) {
-        const teamImages = images.map((imageUrl) => ({
-          team_id: id,
-          image_url: imageUrl,
-        }));
-
-        const { error: imagesError } = await supabase
-          .from('team_images')
-          .insert(teamImages);
-
-        if (imagesError) {
-          console.error('Error updating images:', imagesError);
-        }
-      }
     }
 
     res.json(data);
@@ -119,10 +72,6 @@ router.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Delete images first
-    await supabase.from('team_images').delete().eq('team_id', id);
-
-    // Delete team member
     const { error } = await supabase
       .from('team')
       .delete()

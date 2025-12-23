@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { House, Mountains, Tent } from "@phosphor-icons/react";
 import { useLanguage } from "../../../contexts/LanguageContext";
 import Logo from "../../atoms/Logo/Logo";
 import LanguageToggle from "../../atoms/LanguageToggle/LanguageToggle";
