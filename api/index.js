@@ -23,14 +23,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Import routes
-const authRoutes = require("../server/routes/auth");
-const toursRoutes = require("../server/routes/tours");
-const activitiesRoutes = require("../server/routes/activities");
-const tagsRoutes = require("../server/routes/tags");
-const faqRoutes = require("../server/routes/faq");
-const teamRoutes = require("../server/routes/team");
-const valuesRoutes = require("../server/routes/values");
-const storageRoutes = require("../server/routes/storage");
+const authRoutes = require("./routes/auth");
+const toursRoutes = require("./routes/tours");
+const activitiesRoutes = require("./routes/activities");
+const tagsRoutes = require("./routes/tags");
+const faqRoutes = require("./routes/faq");
+const teamRoutes = require("./routes/team");
+const valuesRoutes = require("./routes/values");
+const storageRoutes = require("./routes/storage");
 
 // API routes
 app.use("/api/auth", authRoutes);
@@ -48,5 +48,5 @@ app.get("/api/health", (req, res) => {
 });
 
 // Export the Express app as a serverless function
+// DO NOT use app.listen() - Vercel handles the server
 module.exports = app;
-
