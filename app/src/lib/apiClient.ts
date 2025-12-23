@@ -1,4 +1,23 @@
-const API_BASE_URL = process.env.VERCEL_URL || "localhost:5000/api";
+// Get API base URL
+// In production (Vercel): Use relative URL since frontend and backend are on same domain
+// In development: Use localhost backend URL
+const getApiBaseUrl = (): string => {
+  // Check for explicit API URL environment variable (for custom setups)
+  if (process.env.VERCEL_URL) {
+    return process.env.VERCEL_URL;
+  }
+
+  // In production (Vercel), use relative URL - rewrites handle /api/* routes
+  // This works because frontend and backend are on the same domain
+  if (process.env.NODE_ENV === "production") {
+    return "/api";
+  }
+
+  // Development: use localhost backend
+  return "http://localhost:5000/api";
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 class ApiClient {
   private baseUrl: string;
