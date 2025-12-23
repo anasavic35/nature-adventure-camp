@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.FRONTEND_URL || "http://localhost:5000/api";
+const API_BASE_URL = process.env.FRONTEND_URL || "test test random url";
 
 class ApiClient {
   private baseUrl: string;
