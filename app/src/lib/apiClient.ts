@@ -3,14 +3,15 @@
 // In development: Use localhost backend URL
 const getApiBaseUrl = (): string => {
   // Check for explicit API URL environment variable (for custom setups)
-  if (process.env.VERCEL_URL) {
-    return process.env.VERCEL_URL;
+  if (process.env.REACT_APP_API_URL) {
+    return process.env.REACT_APP_API_URL;
   }
 
   // In production (Vercel), use relative URL - rewrites handle /api/* routes
   // This works because frontend and backend are on the same domain
+  // Relative URLs automatically use the current domain
   if (process.env.NODE_ENV === "production") {
-    return "https://nature-adventure-camp.vercel.app/api";
+    return "/api";
   }
 
   // Development: use localhost backend
