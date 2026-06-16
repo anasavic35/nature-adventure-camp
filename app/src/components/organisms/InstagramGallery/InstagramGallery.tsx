@@ -28,12 +28,12 @@ const InstagramGallery: React.FC = () => {
     if (isMobile) {
       const timer = setTimeout(() => {
         const track = document.querySelector(
-          ".instagram-gallery__track"
+          ".instagram-gallery__track",
         ) as HTMLElement;
         if (track) {
           // Check if user prefers reduced motion (AAA compliance)
           const prefersReducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
+            "(prefers-reduced-motion: reduce)",
           ).matches;
 
           if (!prefersReducedMotion) {
@@ -67,7 +67,7 @@ const InstagramGallery: React.FC = () => {
       {
         threshold: 0.1,
         rootMargin: "0px 0px -50px 0px",
-      }
+      },
     );
 
     if (galleryRef.current) {
@@ -87,12 +87,12 @@ const InstagramGallery: React.FC = () => {
   const handleTouchStart = () => {
     if (isMobile) {
       const track = document.querySelector(
-        ".instagram-gallery__track"
+        ".instagram-gallery__track",
       ) as HTMLElement;
       if (track) {
         // Check if user prefers reduced motion (AAA compliance)
         const prefersReducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
+          "(prefers-reduced-motion: reduce)",
         ).matches;
 
         if (!prefersReducedMotion) {
@@ -109,35 +109,35 @@ const InstagramGallery: React.FC = () => {
       const manualFallback: InstagramImage[] = [
         {
           name: "ig1.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp",
         },
         {
           name: "ig2.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp",
         },
         {
           name: "ig3.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp",
         },
         {
           name: "img4.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img4.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/img4.webp",
         },
         {
           name: "img6.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img6.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/img6.webp",
         },
         {
           name: "img7.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img7.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/img7.webp",
         },
         {
           name: "img8.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img8.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/img8.webp",
         },
         {
           name: "img9.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img9.webp",
+          url: "https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/img9.webp",
         },
       ];
 
@@ -146,9 +146,9 @@ const InstagramGallery: React.FC = () => {
 
         // Try direct URL approach first
         const directUrls = [
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp`,
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp`,
-          `https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp`,
+          `https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp`,
+          `https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp`,
+          `https://ecjlikdydnsnbpyvszqw.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp`,
         ];
 
         // Test direct URLs
