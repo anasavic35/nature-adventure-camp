@@ -1,18 +1,19 @@
 import React, { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { publicAsset } from "../../../data/publicAsset";
 import "./OurCampSection.css";
 
 const galleryImages = [
   {
-    src: "/camp1.webp",
+    src: publicAsset("/camp1.webp"),
     alt: "Nature Adventure Camp scenery 1",
   },
   {
-    src: "/camp2.webp",
+    src: publicAsset("/camp2.webp"),
     alt: "Nature Adventure Camp scenery 2",
   },
   {
-    src: "/camp3.webp",
+    src: publicAsset("/camp3.webp"),
     alt: "Nature Adventure Camp scenery 3",
   },
 ];

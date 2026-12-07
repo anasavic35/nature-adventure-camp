@@ -1,5 +1,6 @@
 import React from "react";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { publicAsset } from "../../data/publicAsset";
 import HeroSection from "../../components/organisms/HeroSection/HeroSection";
 import OurCampSection from "../../components/organisms/OurCampSection/OurCampSection";
 import ValuesSection from "../../components/organisms/ValuesSection/ValuesSection";
@@ -16,7 +17,7 @@ const PublicAbout = () => {
       <HeroSection
         titleKey="aboutHeroTitle"
         descriptionKey="aboutHeroDescription"
-        imageSrc="/hero-image-camp.webp"
+        imageSrc={publicAsset("/hero-image-camp.JPG")}
         imageAlt="Nature Adventure Camp - Pogled na kamp"
       />
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
 import { supabase } from "../../../lib/supabaseClient";
+import { instagramImages } from "../../../data/content";
 import "./InstagramGallery.css";
 
 interface InstagramImage {
@@ -166,40 +167,9 @@ const InstagramGallery: React.FC = () => {
 
   useEffect(() => {
     const fetchImages = async () => {
-      const manualFallback: InstagramImage[] = [
-        {
-          name: "ig1.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig1.webp",
-        },
-        {
-          name: "ig2.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig2.webp",
-        },
-        {
-          name: "ig3.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/ig3.webp",
-        },
-        {
-          name: "img4.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img4.webp",
-        },
-        {
-          name: "img6.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img6.webp",
-        },
-        {
-          name: "img7.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img7.webp",
-        },
-        {
-          name: "img8.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img8.webp",
-        },
-        {
-          name: "img9.webp",
-          url: "https://cwgekznovigxggktjtxr.supabase.co/storage/v1/object/public/instagram_gallery/img9.webp",
-        },
-      ];
+      const manualFallback: InstagramImage[] = instagramImages.map(
+        ({ name, url }) => ({ name, url })
+      );
 
       try {
         setLoading(true);

@@ -16,6 +16,9 @@ interface Value {
   id: string;
   value: string;
   description?: string;
+  description_en?: string;
+  description_bs?: string;
+  description_de?: string;
   value_en?: string;
   value_bs?: string;
   value_de?: string;
@@ -94,6 +97,17 @@ const ValuesSection: React.FC = () => {
       return valueItem.value_bs;
     }
     return valueItem.value || "";
+  };
+
+  const getLocalizedDescription = (valueItem: Value): string => {
+    if (currentLanguage === "en" && valueItem.description_en) {
+      return valueItem.description_en;
+    } else if (currentLanguage === "de" && valueItem.description_de) {
+      return valueItem.description_de;
+    } else if (currentLanguage === "bs" && valueItem.description_bs) {
+      return valueItem.description_bs;
+    }
+    return valueItem.description || "";
   };
 
   const getIconForValue = (valueItem: Value): React.ReactNode => {
@@ -248,6 +262,7 @@ const ValuesSection: React.FC = () => {
               value={{
                 ...valueItem,
                 value: getLocalizedValue(valueItem),
+                description: getLocalizedDescription(valueItem),
               }}
               icon={getIconForValue(valueItem)}
               isActive={activeIndex === index}

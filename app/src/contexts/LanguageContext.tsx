@@ -40,7 +40,9 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
         const loadedTranslations: Record<string, Record<string, string>> = {};
         
         for (const lang of languages) {
-          const response = await fetch(`/translations/${lang.code}.json`);
+          const response = await fetch(
+            `${process.env.PUBLIC_URL}/translations/${lang.code}.json`
+          );
           if (response.ok) {
             loadedTranslations[lang.code] = await response.json();
           }
