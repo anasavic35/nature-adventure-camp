@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
+import { publicAsset } from "../../../data/publicAsset";
 import "./AnimatedIntroSection.css";
 
 const WORD_DELAY_MS = 120;
@@ -69,7 +70,7 @@ const AnimatedIntroSection: React.FC = () => {
 
       <div className={`intro-images ${showImages ? "is-visible" : ""}`}>
         <img
-          src="/hero-image.webp"
+          src={publicAsset("/hero-image.webp")}
           alt="Nature scene 1"
           className="intro-image img-a"
           loading="lazy"
@@ -77,7 +78,7 @@ const AnimatedIntroSection: React.FC = () => {
           height={220}
         />
         <img
-          src="/hero-image.webp"
+          src={publicAsset("/hero-image.webp")}
           alt="Nature scene 2"
           className="intro-image img-b"
           loading="lazy"
@@ -85,7 +86,7 @@ const AnimatedIntroSection: React.FC = () => {
           height={220}
         />
         <img
-          src="/hero-image.webp"
+          src={publicAsset("/hero-image.webp")}
           alt="Nature scene 3"
           className="intro-image img-c"
           loading="lazy"

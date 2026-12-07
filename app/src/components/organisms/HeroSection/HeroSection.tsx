@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../../contexts/LanguageContext";
+import { publicAsset } from "../../../data/publicAsset";
 import LanguageToggle from "../../atoms/LanguageToggle/LanguageToggle";
 import Logo from "../../atoms/Logo/Logo";
 import "./HeroSection.css";
@@ -15,7 +16,7 @@ interface HeroSectionProps {
 const HeroSection: React.FC<HeroSectionProps> = ({
   titleKey = "heroTitle",
   descriptionKey = "heroDescription",
-  imageSrc = "/hero-image.webp",
+  imageSrc = publicAsset("/hero-image.webp"),
   imageAlt = "Nature Adventure Camp - Planinske avanture i rafting na Tari",
 }) => {
   const { t } = useLanguage();
