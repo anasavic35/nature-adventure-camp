@@ -91,6 +91,13 @@
   -webkit-perspective: 1000px;
 }
 
+/* Pause on hover so visitors can look at a photo */
+@media (hover: hover) {
+  .instagram-gallery__slider:hover .instagram-gallery__track {
+    animation-play-state: paused;
+  }
+}
+
 .instagram-gallery__slide {
   flex: 0 0 auto;
   width: calc(var(--instagram-slide-width) * 1.4);
