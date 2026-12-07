@@ -1,276 +1,31 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../../../contexts/LanguageContext";
-import { supabase } from "../../../lib/supabaseClient";
 import { instagramImages } from "../../../data/content";
 import "./InstagramGallery.css";
 
-interface InstagramImage {
-  name: string;
-  url: string;
-}
-
 const InstagramGallery: React.FC = () => {
   const { t } = useLanguage();
-  const [images, setImages] = useState<InstagramImage[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const [animationPaused, setAnimationPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const galleryRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
 
-  // Detect mobile device and handle animation issues
+  // Fade the section in when it scrolls into view
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
+    const node = galleryRef.current;
+    if (!node) return;
 
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    // Force animation restart on mobile after a delay
-    if (isMobile) {
-      const timer = setTimeout(() => {
-        const track = document.querySelector(
-          ".instagram-gallery__track"
-        ) as HTMLElement;
-        if (track) {
-          // Check if user prefers reduced motion (AAA compliance)
-          const prefersReducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-
-          if (!prefersReducedMotion) {
-            track.style.animation = "none";
-            void track.offsetHeight; // Trigger reflow
-            track.style.animation = "scroll 15s linear infinite";
-          } else {
-            track.style.animation = "none";
-          }
-        }
-      }, 1000);
-
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener("resize", checkMobile);
-      };
-    }
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, [isMobile]);
-
-  // Intersection Observer for fade-in effect
-  useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.unobserve(entry.target);
+          observer.disconnect();
         }
       },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-      }
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
     );
 
-    if (galleryRef.current) {
-      observer.observe(galleryRef.current);
-    }
-
-    return () => {
-      if (galleryRef.current) {
-        observer.unobserve(galleryRef.current);
-      }
-    };
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
-
-  // Restart animation on touch for mobile devices
-  const handleTouchStart = () => {
-    if (isMobile) {
-      const track = document.querySelector(
-        ".instagram-gallery__track"
-      ) as HTMLElement;
-      if (track) {
-        // Check if user prefers reduced motion (AAA compliance)
-        const prefersReducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        if (!prefersReducedMotion) {
-          track.style.animation = "none";
-          void track.offsetHeight; // Trigger reflow
-          track.style.animation = "scroll 15s linear infinite";
-        }
-      }
-    }
-  };
-
-  const tryCommonImageNames = async () => {
-    const commonNames = [
-      "ig1.jpg",
-      "ig2.jpg",
-      "ig3.jpg",
-      "image1.jpg",
-      "image2.jpg",
-      "image3.jpg",
-      "photo1.jpg",
-      "photo2.jpg",
-      "photo3.jpg",
-    ];
-    const foundImages: InstagramImage[] = [];
-
-    for (const name of commonNames) {
-      try {
-        const { data: urlData } = supabase.storage
-          .from("instagram_gallery")
-          .getPublicUrl(name);
-
-        // Test if the image actually exists by trying to load it
-        const img = new Image();
-        img.onload = () => {
-          foundImages.push({ name, url: urlData.publicUrl });
-          if (foundImages.length >= 3) {
-            setImages(foundImages);
-          }
-        };
-        img.onerror = () => {
-          // Image not found, skip it
-        };
-        img.src = urlData.publicUrl;
-      } catch (err) {
-        // Error checking image, skip it
-      }
-    }
-
-    // If no images found, use placeholders
-    setTimeout(() => {
-      if (foundImages.length === 0) {
-        const placeholderImages = [
-          {
-            name: "placeholder1.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+1",
-          },
-          {
-            name: "placeholder2.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+2",
-          },
-          {
-            name: "placeholder3.jpg",
-            url: "https://via.placeholder.com/300x200/8a8a8a/ffffff?text=Image+3",
-          },
-        ];
-        setImages(placeholderImages);
-      }
-    }, 2000);
-  };
-
-  useEffect(() => {
-    const fetchImages = async () => {
-      const manualFallback: InstagramImage[] = instagramImages.map(
-        ({ name, url }) => ({ name, url })
-      );
-
-      try {
-        setLoading(true);
-        const { data, error } = await supabase.storage
-          .from("instagram_gallery")
-          .list("", {
-            limit: 100,
-            offset: 0,
-          });
-
-        if (error) {
-          console.error("Supabase error:", error);
-          throw error;
-        }
-
-        const imageFiles =
-          data?.filter((file) =>
-            file.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/)
-          ) ?? [];
-
-        imageFiles.sort((a, b) => {
-          const aDate = a.created_at ? new Date(a.created_at).getTime() : 0;
-          const bDate = b.created_at ? new Date(b.created_at).getTime() : 0;
-          return bDate - aDate;
-        });
-
-        const fetchedImages = await Promise.all(
-          imageFiles.map(async (file) => {
-            const { data: urlData } = supabase.storage
-              .from("instagram_gallery")
-              .getPublicUrl(file.name);
-
-            if (!urlData?.publicUrl) {
-              return null;
-            }
-
-            return {
-              name: file.name,
-              url: urlData.publicUrl,
-            } as InstagramImage;
-          })
-        );
-
-        const validFetchedImages = fetchedImages.filter(
-          (img): img is InstagramImage => img !== null
-        );
-
-        const combined =
-          validFetchedImages.length > 0 ? validFetchedImages : manualFallback;
-
-        setImages(combined);
-      } catch (err) {
-        console.error("Error fetching images:", err);
-        setImages(manualFallback);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchImages();
-  }, []);
-
-  if (loading) {
-    return (
-      <section
-        ref={galleryRef}
-        className={`instagram-gallery ${isVisible ? "fade-in" : ""}`}
-        aria-label="Instagram Gallery"
-      >
-        <div className="instagram-gallery__header">
-          <h2 className="instagram-gallery__title">
-            {t("followUsOnInstagram")}
-          </h2>
-          <p className="instagram-gallery__handle">{t("instagramHandle")}</p>
-        </div>
-        <div className="instagram-gallery__slider">
-          <div className="instagram-gallery__loading">Loading...</div>
-        </div>
-      </section>
-    );
-  }
-
-  if (error || images.length === 0) {
-    return (
-      <section
-        ref={galleryRef}
-        className={`instagram-gallery ${isVisible ? "fade-in" : ""}`}
-        aria-label="Instagram Gallery"
-      >
-        <div className="instagram-gallery__header">
-          <h2 className="instagram-gallery__title">
-            {t("followUsOnInstagram")}
-          </h2>
-          <p className="instagram-gallery__handle">{t("instagramHandle")}</p>
-        </div>
-        <div className="instagram-gallery__slider">
-          <div className="instagram-gallery__error">No images available</div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section
@@ -293,33 +48,35 @@ const InstagramGallery: React.FC = () => {
             {t("instagramHandle")}
           </a>
         </div>
-        <div
-          className="instagram-gallery__slider"
-          onTouchStart={handleTouchStart}
-        >
-          <div className="instagram-gallery__track">
-            {/* Create 2 sets for seamless infinite scrolling */}
-            {[...Array(2)].map((_, setIndex) => (
-              <React.Fragment key={`set-${setIndex}`}>
-                {images.map((image, imageIndex) => (
+        {instagramImages.length > 0 && (
+          <div className="instagram-gallery__slider">
+            <div className="instagram-gallery__track">
+              {/* Two identical sets so the -50% scroll loops without a seam */}
+              {[0, 1].map((setIndex) =>
+                instagramImages.map((image, imageIndex) => (
                   <div
-                    key={`set${setIndex}-${image.name}-${imageIndex}`}
+                    key={`set${setIndex}-${image.name}`}
                     className="instagram-gallery__slide"
+                    aria-hidden={setIndex === 1 ? true : undefined}
                   >
                     <img
                       src={image.url}
-                      alt={`Instagram post ${(imageIndex % images.length) + 1}`}
+                      alt={
+                        setIndex === 0
+                          ? `Nature Adventure Camp ${imageIndex + 1}`
+                          : ""
+                      }
                       className="instagram-gallery__image"
                       loading="lazy"
                       decoding="async"
                     />
                     <div className="instagram-gallery__overlay"></div>
                   </div>
-                ))}
-              </React.Fragment>
-            ))}
+                ))
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

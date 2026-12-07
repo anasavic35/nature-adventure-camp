@@ -118,7 +118,6 @@ export interface GalleryImage {
 const camp1 = publicAsset("/camp1.webp");
 const camp2 = publicAsset("/camp2.webp");
 const camp3 = publicAsset("/camp3.webp");
-const camp4 = publicAsset("/camp4.webp");
 const hero = publicAsset("/hero-image.webp");
 const heroCamp = publicAsset("/hero-image-camp.JPG");
 const ferata = publicAsset("/ferata.webp");
@@ -521,7 +520,6 @@ export const instagramImages: GalleryImage[] = [
   { name: "camp1.webp", url: camp1, created_at: "2026-05-01T00:00:00.000Z" },
   { name: "camp2.webp", url: camp2, created_at: "2026-05-02T00:00:00.000Z" },
   { name: "camp3.webp", url: camp3, created_at: "2026-05-03T00:00:00.000Z" },
-  { name: "camp4.webp", url: camp4, created_at: "2026-05-04T00:00:00.000Z" },
   { name: "hero-image.webp", url: hero, created_at: "2026-05-05T00:00:00.000Z" },
   {
     name: "hero-image-camp.JPG",
